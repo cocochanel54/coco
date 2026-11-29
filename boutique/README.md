@@ -20,8 +20,23 @@ Chaque produit en ligne continue de se vendre, donc les ventes s'additionnent au
 - `commun.py` : couleurs, police et mode d'emploi partagés, pour que tous les produits se ressemblent.
 - Pour régénérer un produit : `python3 <dossier>/build_<produit>.py` (le budget accepte une année : `python3 budget/build_budget.py 2028`).
 
+## Versions en anglais (`en/`)
+
+| Product | Fichiers | Photos | État |
+|---|---|---|---|
+| Budget Planner 2027 | `en/budget/` ($ et £, + exemples) | `photos/en/budget/` | Prêt |
+| 52-Week Money Challenge & Savings Goals | `en/epargne/` | `photos/en/epargne/` | Prêt |
+| Shared Expenses for Two | `en/comptes/` | `photos/en/comptes/` | Prêt |
+| Meal planner | à faire (recettes à adapter aux unités américaines) | | À faire |
+
+- Textes des annonces en anglais : [`en/listings.md`](en/listings.md).
+- Fabriquer une version anglaise : `BOUTIQUE_LANG=en BOUTIQUE_CUR=USD python3 budget/build_budget.py` (ou `GBP`).
+- Photos en anglais : `BOUTIQUE_LANG=en python3 photos/make_photos.py`.
+- Les textes des modèles sont écrits `T("français", "English")` : la même logique sert aux deux langues.
+
 ## Prochaines étapes
 
 1. Ouvrir la boutique Etsy et publier les annonces (avant janvier, la meilleure période).
-2. Idées de produits suivants : organisation de mariage, suivi des dettes, planning ménage,
-   suivi d'habitudes, puis versions en anglais pour toucher plus d'acheteurs.
+2. Publier les 3 annonces en anglais (voir `en/listings.md`).
+3. Planning repas en anglais, puis nouveaux produits : organisation de mariage, suivi des dettes,
+   planning ménage, suivi d'habitudes.

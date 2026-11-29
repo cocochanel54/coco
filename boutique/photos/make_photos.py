@@ -21,7 +21,11 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SHOP = HERE.parent
-BUILD = HERE / "_build"
+sys.path.insert(0, str(SHOP))
+from commun import LANG, T  # noqa: E402  (BOUTIQUE_LANG=en pour les photos en anglais)
+
+BUILD = HERE / "_build" / LANG
+OUT_ROOT = T(HERE, HERE / "en")
 W, H, SCALE = 1200, 900, 2.25      # 1200 × 900 à l'échelle 2,25 = 2700 × 2025 px
 
 XCU = """<?xml version="1.0" encoding="UTF-8"?>
@@ -56,7 +60,28 @@ CAPTURES = {
     }),
 }
 
-CHIPS = ["Excel", "Google Sheets", "En français", "Téléchargement immédiat"]
+XCU = XCU.replace("fr-FR", T("fr-FR", "en-US"))
+
+# En anglais, les photos montrent la version en dollars (l'annonce contient aussi la version en livres)
+CAPTURES_EN = {
+    "budget": ("en/budget/Budget_Planner_2027_USD_example.xlsx", {
+        "mois": ("My budget for January", 1.12),
+        "annee": ("Annual summary", None),
+        "transactions": ("One row per expense or income", 0.62),
+    }),
+    "epargne": ("en/epargne/Savings_Goals_52_Week_Challenge_USD_example.xlsx", {
+        "objectifs": ("My savings goals", 0.62),
+        "defi": ("weeks done out of 52", None),
+    }),
+    "comptes": ("en/comptes/Shared_Expenses_for_Two_USD_example.xlsx", {
+        "bilan": ("Who owes whom", None),
+        "depenses": ("One row per shared expense", 0.55),
+    }),
+}
+CAPTURES = T(CAPTURES, CAPTURES_EN)
+
+CHIPS = T(["Excel", "Google Sheets", "En français", "Téléchargement immédiat"],
+          ["Excel", "Google Sheets", "$ and £ versions", "Instant download"])
 
 # Photos de chaque annonce. Positions en pixels CSS (image de 1200 × 900).
 PHOTOS = {
@@ -132,6 +157,58 @@ PHOTOS = {
         dict(kind="howto", name="02-comment-ca-marche", product="Pack des 4 modèles"),
     ],
 }
+
+PHOTOS_EN = {
+    "budget": [
+        dict(kind="cover", name="01-cover", pill="Excel & Google Sheets template",
+             title="Budget Planner 2027",
+             sub="Track your spending in just a few minutes a week.",
+             bullets=["Monthly budget dashboard", "Annual summary with charts", "Fully editable categories",
+                      "Step-by-step guide included"],
+             windows=[("annee", 500, 70, 640, 400), ("mois", 780, 360, 360, 470)]),
+        dict(kind="wide", name="02-annual-summary", title="Your whole year at a glance",
+             sub="Income, spending, savings and account balance, calculated for you.", shot="annee",
+             callouts=[("Automatic charts and totals", 640, 790)]),
+        dict(kind="split", name="03-every-month", title="See where your money goes, every month",
+             sub="Pick a month: everything updates.", shot="mois",
+             bullets=["Planned vs actual by category", "Overspending shown in red", "What's left, in big numbers"]),
+        dict(kind="wide", name="04-log-expenses", title="Log an expense in 10 seconds",
+             sub="Date, description, category from a list, amount. That's it.", shot="transactions",
+             callouts=[("Categories in a drop-down list", 700, 790)]),
+        dict(kind="howto", name="05-how-it-works", product="Budget Planner 2027"),
+    ],
+    "epargne": [
+        dict(kind="cover", name="01-cover", pill="Excel & Google Sheets template",
+             title="52-Week Money Challenge & Savings Goals",
+             sub="Save $1,378 in a year, almost without noticing.",
+             bullets=["Tick off the challenge each week", "Up to 12 savings goals", "What to save each month",
+                      "Step-by-step guide included"],
+             windows=[("objectifs", 500, 70, 640, 400), ("defi", 800, 300, 340, 540)]),
+        dict(kind="split", name="02-challenge", title="The 52-week money challenge",
+             sub="$1 the first week, $2 the second… $1,378 after a year.", shot="defi",
+             bullets=["Tick off every week you save", "Choose your starting amount", "Increasing or decreasing"]),
+        dict(kind="wide", name="03-goals", title="Your goals, and what to save each month",
+             sub="Vacation, car, emergency fund: track every goal.", shot="objectifs",
+             callouts=[("Automatic progress bars", 520, 650), ("“Reached!” when you hit it", 700, 735)]),
+        dict(kind="howto", name="04-how-it-works", product="52-Week Money Challenge & Savings Goals"),
+    ],
+    "comptes": [
+        dict(kind="cover", name="01-cover", pill="Excel & Google Sheets template",
+             title="Shared Expenses for Two",
+             sub="Couples or roommates: the spreadsheet tells you who owes whom.",
+             bullets=["Automatic calculations", "50/50 or split by income", "Paybacks tracked",
+                      "Step-by-step guide included"],
+             windows=[("bilan", 500, 60, 640, 470), ("depenses", 620, 520, 520, 330)]),
+        dict(kind="wide", name="02-summary", title="No more arguments: automatic settle-up",
+             sub="The amount to pay back shows in big letters, updated with every expense.", shot="bilan",
+             callouts=[("Calculated for you", 800, 285), ("Month by month", 810, 380)]),
+        dict(kind="wide", name="03-split", title="Split it your way",
+             sub="50/50, by income or a custom percentage: each person's share is calculated.",
+             shot="depenses", callouts=[("Custom split on any row", 600, 640), ("Paybacks tracked", 150, 725)]),
+        dict(kind="howto", name="04-how-it-works", product="Shared Expenses for Two"),
+    ],
+}
+PHOTOS = T(PHOTOS, PHOTOS_EN)
 
 CSS = """
 :root{--dark:#1F4E5F;--light:#E3EFF1;--green:#2E8B6E;--greenl:#E4F3EE;--coral:#D9644A;--corall:#FBEAE5;
@@ -236,7 +313,7 @@ def chips():
 
 
 def page(body):
-    return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>{CSS}</style></head>'
+    return (f'<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><style>{CSS}</style></head>'
             f'<body>{body}</body></html>')
 
 
@@ -272,9 +349,12 @@ def wide(p, shots, product):
 
 
 def howto(p, *_):
-    steps = [("1", "Achetez", "Paiement sécurisé sur Etsy."),
-             ("2", "Téléchargez", "Le fichier vous attend tout de suite dans votre compte Etsy."),
-             ("3", "Ouvrez", "Dans Excel, LibreOffice ou Google Sheets, sur ordinateur ou téléphone.")]
+    steps = T([("1", "Achetez", "Paiement sécurisé sur Etsy."),
+               ("2", "Téléchargez", "Le fichier vous attend tout de suite dans votre compte Etsy."),
+               ("3", "Ouvrez", "Dans Excel, LibreOffice ou Google Sheets, sur ordinateur ou téléphone.")],
+              [("1", "Buy", "Secure checkout on Etsy."),
+               ("2", "Download", "Your file is waiting in your Etsy account right away."),
+               ("3", "Open", "In Excel, LibreOffice or Google Sheets, on your computer or phone.")])
     cards = "".join(
         f'<div style="flex:1;background:#fff;border-radius:18px;padding:34px 30px;'
         f'box-shadow:0 24px 50px -26px rgba(31,78,95,.45)">'
@@ -282,11 +362,13 @@ def howto(p, *_):
         f'font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:22px">{n}</div>'
         f'<div style="font-size:30px;font-weight:800;color:var(--dark);margin-bottom:10px">{t}</div>'
         f'<div style="font-size:20px;color:var(--muted);line-height:1.4">{d}</div></div>' for n, t, d in steps)
-    extras = ["Mode d'emploi en première page", "Version exemple offerte", "100 % en français",
-              "Rien n'est envoyé par la poste"]
+    extras = T(["Mode d'emploi en première page", "Version exemple offerte", "100 % en français",
+                "Rien n'est envoyé par la poste"],
+               ["Step-by-step guide on the first tab", "Filled-in example included", "$ and £ versions included",
+                "Digital item: nothing is shipped"])
     body = (f'<div style="position:absolute;left:70px;right:70px;top:70px;text-align:center">'
             f'<span class="pill">{html.escape(p["product"])}</span>'
-            f'<h1 style="font-size:58px;margin:24px 0 0">Comment ça marche ?</h1></div>'
+            f'<h1 style="font-size:58px;margin:24px 0 0">{T("Comment ça marche ?", "How does it work?")}</h1></div>'
             f'<div style="position:absolute;left:70px;right:70px;top:290px;display:flex;gap:28px">{cards}</div>'
             f'<div style="position:absolute;left:70px;right:70px;top:660px;background:var(--greenl);border-radius:18px;'
             f'padding:26px 30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 30px">'
@@ -315,16 +397,16 @@ LAYOUTS = {"cover": cover, "split": split, "wide": wide, "howto": howto, "pack":
 
 
 def main():
-    BUILD.mkdir(exist_ok=True)
+    BUILD.mkdir(parents=True, exist_ok=True)
     shots = render_captures()
     jobs = []
     for product, photos in PHOTOS.items():
-        (HERE / product).mkdir(exist_ok=True)
+        (OUT_ROOT / product).mkdir(parents=True, exist_ok=True)
         for p in photos:
             page_html = LAYOUTS[p["kind"]](p, shots, product)
             src = BUILD / f"{product}-{p['name']}.html"
             src.write_text(page_html, encoding="utf-8")
-            jobs.append({"html": src.as_uri(), "out": str(HERE / product / f"{p['name']}.jpg")})
+            jobs.append({"html": src.as_uri(), "out": str(OUT_ROOT / product / f"{p['name']}.jpg")})
     jobs_file = BUILD / "jobs.json"
     jobs_file.write_text(json.dumps(jobs), encoding="utf-8")
     subprocess.run(["node", str(HERE / "shoot.js"), str(jobs_file), str(W), str(H), str(SCALE)], check=True)
