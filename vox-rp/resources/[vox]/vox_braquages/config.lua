@@ -123,5 +123,10 @@ Config.Indic = {
         { Objet = 'infos_banque', Label = 'Repérage d\'une banque Fleeca', Prix = 20000, Icone = 'building-columns' },
         { Objet = 'thermite', Label = 'Thermite', Prix = 6000, Icone = 'fire' },
         { Objet = 'perceuse', Label = 'Perceuse industrielle', Prix = 10000, Icone = 'screwdriver-wrench' },
+        -- Labos cachés (vox_labos)
+        { Objet = 'cle_labo', Label = 'Adresse et clé du labo de synthèse', Prix = 15000, Icone = 'flask' },
+        { Objet = 'cle_ferme', Label = 'Adresse et clé de la ferme cachée', Prix = 10000, Icone = 'cannabis' },
+        { Objet = 'base_chimique', Label = 'Base chimique', Prix = 800, Icone = 'vial' },
+        { Objet = 'reactif', Label = 'Réactif', Prix = 1200, Icone = 'vials' },
     },
 }

@@ -169,6 +169,30 @@ Config.Evenements = {
         },
     },
 
+    incendie = {
+        Actif = true,
+        Poids = 1,
+        Duree = 25,
+        Recharge = 90,
+        MinJoueurs = 4,
+        MinPolice = 1,          -- ce sont les policiers qui éteignent les feux
+        FoyersDepart = 5,
+        FoyersMax = 12,         -- le feu se propage jusqu'à ce nombre de foyers
+        Propagation = 90,       -- secondes entre deux nouveaux foyers si on ne fait rien
+        RayonFeu = 35.0,
+        DureeExtinction = 6,    -- secondes pour éteindre un foyer
+        Prime = 300,            -- par foyer éteint, pour le policier
+        CivilsSansPolice = true, -- s'il n'y a plus de policier en service, les civils peuvent aider
+        -- Zones boisées (le feu est posé au sol automatiquement, à vérifier en jeu)
+        Lieux = {
+            { nom = 'la forêt de Paleto', coords = vector3(-560.0, 5450.0, 60.0) },
+            { nom = 'Raton Canyon', coords = vector3(-950.0, 4350.0, 150.0) },
+            { nom = 'les collines de Tongva', coords = vector3(-1650.0, 1900.0, 150.0) },
+            { nom = 'le Grand Senora', coords = vector3(1600.0, 2900.0, 50.0) },
+            { nom = 'les pentes du mont Chiliad', coords = vector3(450.0, 5550.0, 650.0) },
+        },
+    },
+
     panne = {
         Actif = true,
         Poids = 1,

@@ -20,6 +20,7 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 - ✅ Panne de courant
 - ✅ Tempête (plus d'accidents, la foudre peut couper le courant)
 - ✅ Convoi de fonds à braquer (fourgon conduit par des PNJ, police prévenue)
+- ✅ Feux de forêt éteints par la police (pas de pompiers sur le serveur), le feu se propage
 - Course sauvage (rendez-vous secret envoyé aux pilotes, la police l'apprend après)
 - ✅ Largage d'une caisse dans la nature
 - ✅ Marchand mystère qui apparaît avec des objets rares
@@ -30,13 +31,14 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 ## Illégal
 
 - ✅ **Plantations** : graines, arrosage, engrais, les plants poussent même hors ligne. Risque de vol et de descente.
-- **Labo de synthèse** : réaliste dans le gameplay (matériel, étapes, mini-jeux, fumées, risque d'explosion,
+- ✅ **Labo de synthèse** : réaliste dans le gameplay (matériel, étapes, mini-jeux, fumées, risque d'explosion,
   odeur qui attire la police, la qualité fait le prix). Produits et étapes inventés, pas de vraie recette.
-- **Lieux cachés sous terre** : labos et plantations dans les intérieurs secrets de GTA (ferme, labo, entrepôt),
+- ✅ **Lieux cachés sous terre** : labos et plantations dans les intérieurs secrets de GTA (ferme, labo, entrepôt),
   avec une entrée cachée (garage, ruelle, égout) et une clé ou un code.
 - ✅ **Territoires et guerres de la drogue** : un groupe revendique un quartier. Si un autre groupe y vend beaucoup,
   le propriétaire reçoit une notification. Contrôler un quartier donne de meilleurs prix.
-- **Trafic d'armes** : fournisseurs, livraisons, pièces à assembler.
+- 🔜 **Trafic d'armes** : fournisseurs, livraisons, pièces à assembler.
+- ✅ **QG des gangs et orgas** : zone, coffre partagé, alerte quand quelqu'un rôde (ou la police).
 - **Plusieurs gangs** avec leurs quartiers, leur hiérarchie et leurs alliances.
 
 ## Braquages

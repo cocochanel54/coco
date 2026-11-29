@@ -96,7 +96,16 @@ RegisterNetEvent('vox_plantations:planter', function(nomType)
         return notifier('Impossible maintenant.', 'error')
     end
     if GetInteriorFromEntity(ped) ~= 0 then
-        return notifier('Il faut planter dehors, en pleine terre.', 'error')
+        local autorise = false
+        local position = GetEntityCoords(ped)
+        for _, zone in ipairs(Config.InterieursAutorises or {}) do
+            if #(position - zone.centre) < zone.rayon then
+                autorise = true
+            end
+        end
+        if not autorise then
+            return notifier('Il faut planter dehors, en pleine terre (ou dans une ferme cachée).', 'error')
+        end
     end
     if IsEntityInWater(ped) then
         return notifier('Pas dans l\'eau !', 'error')

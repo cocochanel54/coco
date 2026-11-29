@@ -20,6 +20,7 @@ connectés et les métiers en service.
 | **Largage** | Un avion lâche une caisse dans la campagne (fumigène pour la repérer). Argent sale ou matériel de braquage. La police est prévenue : si un policier la récupère, il la saisit. | Gangs, police |
 | **Marchand mystère** | Un marchand louche s'installe en ville avec un petit stock d'objets rares (carte d'accès, thermite…), payé en argent sale. | Braqueurs |
 | **Soirée bonus** | Pendant 30 minutes, la vente de rue paie 50 % de plus, ou les plants donnent 50 % de récolte en plus. | Dealers, cultivateurs |
+| **Feu de forêt** | Plusieurs foyers dans une zone boisée. Ce sont les **policiers** qui les éteignent (prime par foyer). Si personne ne s'en occupe, le feu se propage. Sans policier en service, les civils peuvent aider. | Police |
 | **Panne de courant** | Toute la ville s'éteint quelques minutes (les phares des voitures marchent encore). | Les malins… |
 | **Tempête** | Orage et vent. Les accidents arrivent 3 fois plus souvent, et la foudre peut provoquer une panne. | Tout le monde |
 
@@ -31,7 +32,7 @@ nombre de joueurs nécessaire, lieux…
 | Commande | Effet |
 |---|---|
 | `/event` | Liste des événements et leur état |
-| `/event colis` | Lance le colis mystère tout de suite (aussi : `accident`, `convoi`, `largage`, `marchand`, `bonus`, `panne`, `tempete`) |
+| `/event colis` | Lance le colis mystère tout de suite (aussi : `accident`, `convoi`, `largage`, `marchand`, `bonus`, `incendie`, `panne`, `tempete`) |
 | `/eventstop colis` | Arrête un événement en cours |
 | `/eventauto` | Active / coupe le lancement automatique |
 | `/eventstaff [texte]` | Annonce un événement du staff (concert, tournoi…) avec un point sur la carte de tout le monde, à ta position |
@@ -64,6 +65,12 @@ Les objets (plantations et braquages) doivent exister dans l'inventaire. Ajoute 
 -- Pour les enlèvements
 ['serflex'] = { label = 'Serflex', weight = 50, stack = true, close = true },
 ['cagoule'] = { label = 'Cagoule', weight = 200, stack = true, close = true },
+-- Pour les labos cachés
+['cle_labo'] = { label = 'Clé du labo', weight = 10, stack = false, close = true, description = 'Avec une adresse griffonnée dessus.' },
+['cle_ferme'] = { label = 'Clé de la ferme', weight = 10, stack = false, close = true, description = 'Avec une adresse griffonnée dessus.' },
+['base_chimique'] = { label = 'Base chimique', weight = 500, stack = true, close = true },
+['reactif'] = { label = 'Réactif', weight = 300, stack = true, close = true },
+['cristal'] = { label = 'Cristal', weight = 20, stack = true, close = true },
 ```
 
 ### `vox_temoins` : les PNJ témoins
@@ -129,6 +136,29 @@ Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's 
 4. **Banque** : thermite sur la porte du coffre, 30 secondes, la porte s'ouvre.
 5. **Pillage** : chacun vide des vitrines ou des casiers. Le braquage se termine tout seul au bout de 12 min
    (bijouterie) ou 15 min (banque) : les renforts bouclent le quartier.
+
+### `vox_labos` : les labos cachés
+
+- Des **intérieurs secrets** (les labos de la mise à jour Bikers de GTA, chargés par la ressource `bob74_ipl` de Qbox)
+  avec une **entrée discrète** en ville : pas de marqueur, juste « [E] Entrer » quand on est devant.
+- **Il faut la clé** pour entrer (l'indic vend l'adresse et la clé). La **police en service entre toujours** :
+  c'est une perquisition, et les gens à l'intérieur sont prévenus.
+- **La ferme de cannabis cachée** : on peut y planter, même si c'est un intérieur.
+- **Le labo de synthèse** : avec 2 bases chimiques et 1 réactif (chez l'indic), à la table :
+  1. mélange (mini-jeu) ; 2. chauffe (mini-jeu plus dur) ; 3. refroidissement (30 s, on ne touche à rien) ;
+  4. conditionnement. Chaque erreur baisse la qualité, donc la quantité de **cristal**.
+- **Les risques** : une erreur de chauffe peut provoquer des **fumées toxiques** (on tousse, on perd de la vie)
+  ou une **explosion** (labo fermé 30 min, police prévenue). Et parfois les voisins sentent **l'odeur** :
+  la police reçoit une alerte approximative autour de l'entrée.
+- Le cristal se vend aux passants, plus cher que le cannabis. Produits et étapes inventés : pas de vraie recette.
+- Les entrées du fichier `vox_labos/config.lua` sont des **exemples** : place-les où tu veux avec `/labo_pos`.
+
+### `vox_qg` : les QG des gangs et des orgas
+
+- Chaque gang ou orga (créés comme gangs dans Qbox) peut avoir un **QG** : une zone sur la carte de ses membres
+  et un **coffre partagé** que seuls les membres peuvent ouvrir.
+- Quand quelqu'un d'extérieur **rôde dans le QG**, tous les membres sont prévenus. Si c'est **la police**, l'alerte est différente.
+- Les positions du fichier `vox_qg/config.lua` sont des exemples : place tes QG avec `/qg_pos`.
 
 ### `vox_justice` : garde à vue, prison, casier
 
@@ -219,7 +249,10 @@ En jeu, dans le chat (touche **T**) :
 9. **Enlèvement** : donne-toi des serflex (`/giveitem`), demande à un pote de lever les mains, appuie sur **G**.
 10. **Territoires** : il faut un gang Qbox (commande admin de Qbox pour en donner un), vendre 20 fois dans un
     quartier, puis `/revendiquer`.
-11. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
+11. **Labo** : donne-toi `cle_labo`, 2 `base_chimique` et 1 `reactif`, va à l'entrée (exemple : près de l'hôpital
+    de Sandy Shores), entre, puis **E** à la table.
+12. `/event incendie` : un cercle rouge apparaît. En policier, approche-toi d'un foyer et appuie sur **E**.
+13. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
 **Si quelque chose ne marche pas**, envoie-moi :
@@ -242,4 +275,6 @@ mais pas encore dans le vrai jeu. À vérifier au premier essai :
 - la position des 19 commerçants derrière leur comptoir ;
 - la zone de la bijouterie et le boîtier de chaque banque Fleeca, et la porte du coffre qui pivote ;
 - les cellules du commissariat de Mission Row et les points de corvée de la prison (corrige avec `/justice_pos`) ;
-- les codes de quartiers des territoires (`Config.Zones`) et la touche G des enlèvements (si elle sert déjà à autre chose).
+- les codes de quartiers des territoires (`Config.Zones`) et la touche G des enlèvements (si elle sert déjà à autre chose) ;
+- l'arrivée dans les labos et la table de synthèse (si un intérieur est vide ou invisible, vérifie que `bob74_ipl` est lancé) ;
+- les zones des feux de forêt (le feu doit tomber dans les arbres, pas en ville ni dans l'eau).

@@ -35,6 +35,11 @@ Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' }, Prime = 150
 -- true = n'importe qui peut arracher un plant (sabotage entre gangs)
 Config.DestructionLibre = true
 
+-- Intérieurs où on PEUT planter (la ferme cachée de vox_labos). Partout ailleurs, il faut être dehors.
+Config.InterieursAutorises = {
+    { centre = vector3(1051.49, -3196.53, -39.15), rayon = 40.0 },
+}
+
 -- Endroits où on ne peut pas planter
 Config.ZonesInterdites = {
     { nom = 'le commissariat de Mission Row', centre = vector3(441.0, -982.0, 30.7), rayon = 150.0 },

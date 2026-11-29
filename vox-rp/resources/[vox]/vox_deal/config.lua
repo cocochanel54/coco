@@ -7,6 +7,7 @@ Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' } }
 -- Ce qu'on peut vendre (objets ox_inventory). Prix par unité, en argent sale.
 Config.Produits = {
     { Objet = 'cannabis', Label = 'cannabis', Prix = { 60, 110 }, Quantite = { 1, 3 } },
+    { Objet = 'cristal', Label = 'cristal', Prix = { 180, 300 }, Quantite = { 1, 2 } },
 }
 
 -- Objet donné en paiement (argent sale). S'il n'existe pas, le joueur reçoit du liquide.
