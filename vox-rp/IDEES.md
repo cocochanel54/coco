@@ -21,11 +21,11 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 - ✅ Tempête (plus d'accidents, la foudre peut couper le courant)
 - ✅ Convoi de fonds à braquer (fourgon conduit par des PNJ, police prévenue)
 - Course sauvage (rendez-vous secret envoyé aux pilotes, la police l'apprend après)
-- Largage d'une caisse dans la nature
-- Marchand mystère qui apparaît avec des objets rares
+- ✅ Largage d'une caisse dans la nature
+- ✅ Marchand mystère qui apparaît avec des objets rares
 - Évasion d'un prisonnier PNJ
-- Soirées bonus (livreurs payés double, happy hour au bar…)
-- Événements lancés par le staff : concerts, tournois de boxe, courses officielles, élections, procès publics
+- ✅ Soirées bonus (vente de rue et récolte ; les métiers légaux viendront avec l'économie)
+- ✅ Événements lancés par le staff : `/eventstaff` (concerts, tournois, courses officielles, procès publics…)
 
 ## Illégal
 
@@ -34,7 +34,7 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
   odeur qui attire la police, la qualité fait le prix). Produits et étapes inventés, pas de vraie recette.
 - **Lieux cachés sous terre** : labos et plantations dans les intérieurs secrets de GTA (ferme, labo, entrepôt),
   avec une entrée cachée (garage, ruelle, égout) et une clé ou un code.
-- **Territoires et guerres de la drogue** : un groupe revendique un quartier. Si un autre groupe y vend beaucoup,
+- ✅ **Territoires et guerres de la drogue** : un groupe revendique un quartier. Si un autre groupe y vend beaucoup,
   le propriétaire reçoit une notification. Contrôler un quartier donne de meilleurs prix.
 - **Trafic d'armes** : fournisseurs, livraisons, pièces à assembler.
 - **Plusieurs gangs** avec leurs quartiers, leur hiérarchie et leurs alliances.
@@ -62,17 +62,17 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 - ✅ **Coups de feu sans silencieux** : la police est prévenue directement, même sans témoin.
 - ✅ **Les PNJ appellent la police** quand ils voient quelque chose de suspect : coups de feu, enlèvement…
 - ✅ **Témoignages** : un témoin donne le type de véhicule et sa couleur, sans plus (pas la plaque, pas le visage).
-- **Enlèvements** : possibles, et sans alerte si personne n'a rien vu (les témoins sont prêts, il reste à coder l'enlèvement lui-même).
+- ✅ **Enlèvements** : ligoter, escorter, cagoule, véhicule ; sans alerte si personne n'a rien vu.
 
 ## Police, justice et prison
 
 - **Descente au commissariat** : seulement quand il y a beaucoup de policiers en service, pour libérer un
   gardé à vue ou récupérer des saisies (en quantité limitée). Préparation obligatoire, rare, sanctions lourdes
   si ça échoue. Voir les règles proposées plus bas.
-- **Garde à vue** pour les petits délits : quelques minutes en cellule au commissariat, puis libéré.
-- **Jugement puis prison** dès que c'est grave.
-- **Prison RP** : vraie vie en prison (travaux, cantine, bagarres, évasions préparées).
-- Avocats, juges, procès, casier judiciaire.
+- ✅ **Garde à vue** pour les petits délits : quelques minutes en cellule au commissariat, puis libéré.
+- ✅ **Jugement puis prison** dès que c'est grave (`/prison` par la police ou un juge).
+- ✅ **Prison RP** : corvées pour réduire la peine, évasions possibles (police prévenue). Plus tard : cantine, bagarres.
+- ✅ Casier judiciaire (`/casier`). Plus tard : métiers d'avocat et de juge.
 
 ### Règles proposées pour la descente au commissariat
 

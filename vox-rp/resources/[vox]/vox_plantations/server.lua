@@ -372,6 +372,11 @@ function actions.recolter(src, p, e)
     end
     local reglage = Config.Plantes[p.type]
     local quantite = math.floor(reglage.Quantite[1] + (reglage.Quantite[2] - reglage.Quantite[1]) * p.qualite / 100 + 0.5)
+    -- Soirée bonus « récolte abondante » (vox_events)
+    local bonus = GlobalState.voxBonus
+    if type(bonus) == 'table' and bonus.genre == 'recolte' and type(bonus.multiplicateur) == 'number' then
+        quantite = math.floor(quantite * bonus.multiplicateur + 0.5)
+    end
     if not donnerObjet(src, reglage.Recolte, quantite) then
         return notifier(src, 'Ton inventaire est plein.', 'error')
     end

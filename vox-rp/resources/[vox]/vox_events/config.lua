@@ -110,6 +110,65 @@ Config.Evenements = {
         ObjetArgent = 'black_money', -- argent sale (si l'objet n'existe pas, c'est du liquide)
     },
 
+    largage = {
+        Actif = true,
+        Poids = 1,
+        Duree = 20,
+        Recharge = 60,
+        MinJoueurs = 4,
+        MinPolice = 1,
+        RayonZone = 250.0,
+        Ecart = 250.0,          -- la caisse tombe jusqu'à cette distance du lieu choisi
+        DureeOuverture = 10,
+        Modele = 'prop_box_wood02a_pu',
+        -- Coins de campagne où l'avion largue sa cargaison
+        Lieux = {
+            { nom = 'Sandy Shores', coords = vector3(1839.44, 3672.71, 34.28) },
+            { nom = 'Grapeseed', coords = vector3(1697.87, 4922.96, 42.06) },
+            { nom = 'Harmony', coords = vector3(549.13, 2670.85, 42.16) },
+            { nom = 'la Route 68', coords = vector3(1165.17, 2710.88, 38.16) },
+            { nom = 'la Senora Freeway', coords = vector3(2677.47, 3279.76, 55.24) },
+            { nom = 'Paleto Bay', coords = vector3(-247.76, 6331.23, 32.43) },
+        },
+        -- quantite = { min, max } pour un nombre au hasard
+        Recompenses = {
+            { poids = 5, objet = 'black_money', quantite = { 4000, 9000 } },
+            { poids = 2, objet = 'thermite', quantite = 1 },
+            { poids = 1, objet = 'carte_acces', quantite = 1 },
+            { poids = 2, objet = 'telephone_jetable', quantite = 1 },
+        },
+    },
+
+    marchand = {
+        Actif = true,
+        Poids = 1,
+        Duree = 15,
+        Recharge = 90,
+        MinJoueurs = 4,
+        Ecart = 80.0,
+        Modele = 's_m_y_dealer_01',
+        Paiement = 'black_money', -- il ne prend que l'argent sale
+        Articles = {
+            { Objet = 'carte_acces', Label = 'Carte d\'accès', Prix = 15000, Stock = 1, Icone = 'id-card' },
+            { Objet = 'telephone_jetable', Label = 'Téléphone jetable', Prix = 3000, Stock = 2, Icone = 'mobile-screen' },
+            { Objet = 'thermite', Label = 'Thermite', Prix = 5000, Stock = 2, Icone = 'fire' },
+            { Objet = 'lockpick', Label = 'Crochet', Prix = 300, Stock = 10, Icone = 'key' },
+        },
+    },
+
+    bonus = {
+        Actif = true,
+        Poids = 1,
+        Duree = 30,
+        Recharge = 120,
+        MinJoueurs = 5,
+        -- Un bonus est tiré au sort. genre = 'deal' (vente de rue) ou 'recolte' (plantations)
+        Genres = {
+            { genre = 'deal', multiplicateur = 1.5, titre = 'Soirée chaude', texte = 'Ce soir, la rue paie 50 % de plus pour la marchandise. Ça dure 30 minutes.' },
+            { genre = 'recolte', multiplicateur = 1.5, titre = 'Récolte abondante', texte = 'Pendant 30 minutes, les plants donnent 50 % de récolte en plus.' },
+        },
+    },
+
     panne = {
         Actif = true,
         Poids = 1,
@@ -130,3 +189,6 @@ Config.Evenements = {
         BonusAccident = 3,       -- les accidents tombent 3 fois plus souvent pendant la tempête
     },
 }
+
+-- Événements annoncés par le staff (/eventstaff) : durée d'affichage sur la carte, en minutes
+Config.EvenementStaff = { Duree = 120 }

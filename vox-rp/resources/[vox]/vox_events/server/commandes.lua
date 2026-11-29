@@ -58,3 +58,48 @@ RegisterCommand('eventauto', function(src)
     Directeur.auto = not Directeur.auto
     Bridge.repondre(src, Directeur.auto and 'Lancement automatique activé.' or 'Lancement automatique coupé.')
 end, true)
+
+---------------------------------------------------------------------------
+-- Événements du staff : concert, tournoi, course officielle…
+--   /eventstaff [texte]   point sur la carte de tout le monde, à ta position
+--   /eventstaffstop       retire tous les points
+---------------------------------------------------------------------------
+
+local evenementsStaff = {}
+local compteurStaff = 0
+
+RegisterCommand('eventstaff', function(src, args)
+    if src == 0 then
+        return print('[vox_events] /eventstaff se tape en jeu, à l\'endroit de l\'événement.')
+    end
+    local texte = table.concat(args, ' '):gsub('[~<>]', '')
+    if texte == '' then
+        return Bridge.repondre(src, 'Utilise /eventstaff [description], par ex. /eventstaff Concert au Vanilla Unicorn à 22h')
+    end
+    compteurStaff = compteurStaff + 1
+    local evenement = { id = compteurStaff, texte = texte:sub(1, 150), position = Outils.positionJoueur(src) }
+    evenementsStaff[evenement.id] = evenement
+    TriggerClientEvent('vox_events:staff', -1, evenement)
+    Bridge.notifier(-1, { title = 'Événement', description = evenement.texte, type = 'success', icon = 'calendar-check', duration = 15000 })
+    SetTimeout(Config.EvenementStaff.Duree * 60000, function()
+        if evenementsStaff[evenement.id] then
+            evenementsStaff[evenement.id] = nil
+            TriggerClientEvent('vox_events:staffFin', -1, evenement.id)
+        end
+    end)
+end, true)
+
+RegisterCommand('eventstaffstop', function(src)
+    for id in pairs(evenementsStaff) do
+        TriggerClientEvent('vox_events:staffFin', -1, id)
+    end
+    evenementsStaff = {}
+    Bridge.repondre(src, 'Événements du staff retirés de la carte.')
+end, true)
+
+RegisterNetEvent('vox_events:demanderEtat', function()
+    local src = source
+    for _, evenement in pairs(evenementsStaff) do
+        TriggerClientEvent('vox_events:staff', src, evenement)
+    end
+end)

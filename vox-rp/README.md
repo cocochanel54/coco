@@ -17,6 +17,9 @@ connectés et les métiers en service.
 | **Colis mystère** | Un cercle jaune apparaît sur la carte. Le colis est caché dedans, le premier qui l'ouvre gagne de l'argent ou un objet. | Tout le monde |
 | **Accident de la route** | Épaves qui fument et blessés au sol. Les ambulanciers soignent, les mécanos dégagent les épaves, la police sécurise. Chacun touche une prime. Sans ambulancier en service, les civils peuvent faire les premiers secours. | Police, ambulanciers, mécanos |
 | **Convoi de fonds** | Un fourgon blindé conduit par deux gardes armés traverse la ville. Une rumeur prévient les joueurs. Il faut l'immobiliser, faire sauter les portes arrière, puis prendre les sacs d'argent sale. La police est prévenue dès l'attaque. Il faut au moins 3 policiers en service. | Braqueurs, police |
+| **Largage** | Un avion lâche une caisse dans la campagne (fumigène pour la repérer). Argent sale ou matériel de braquage. La police est prévenue : si un policier la récupère, il la saisit. | Gangs, police |
+| **Marchand mystère** | Un marchand louche s'installe en ville avec un petit stock d'objets rares (carte d'accès, thermite…), payé en argent sale. | Braqueurs |
+| **Soirée bonus** | Pendant 30 minutes, la vente de rue paie 50 % de plus, ou les plants donnent 50 % de récolte en plus. | Dealers, cultivateurs |
 | **Panne de courant** | Toute la ville s'éteint quelques minutes (les phares des voitures marchent encore). | Les malins… |
 | **Tempête** | Orage et vent. Les accidents arrivent 3 fois plus souvent, et la foudre peut provoquer une panne. | Tout le monde |
 
@@ -28,9 +31,11 @@ nombre de joueurs nécessaire, lieux…
 | Commande | Effet |
 |---|---|
 | `/event` | Liste des événements et leur état |
-| `/event colis` | Lance le colis mystère tout de suite (aussi : `accident`, `convoi`, `panne`, `tempete`) |
+| `/event colis` | Lance le colis mystère tout de suite (aussi : `accident`, `convoi`, `largage`, `marchand`, `bonus`, `panne`, `tempete`) |
 | `/eventstop colis` | Arrête un événement en cours |
 | `/eventauto` | Active / coupe le lancement automatique |
+| `/eventstaff [texte]` | Annonce un événement du staff (concert, tournoi…) avec un point sur la carte de tout le monde, à ta position |
+| `/eventstaffstop` | Retire les événements du staff de la carte |
 
 ### `vox_plantations` : les plantations
 
@@ -56,6 +61,9 @@ Les objets (plantations et braquages) doivent exister dans l'inventaire. Ajoute 
 ['carte_acces'] = { label = 'Carte d\'accès', weight = 10, stack = true, close = true },
 ['thermite'] = { label = 'Thermite', weight = 1000, stack = true, close = true },
 ['perceuse'] = { label = 'Perceuse industrielle', weight = 4000, stack = false, close = true },
+-- Pour les enlèvements
+['serflex'] = { label = 'Serflex', weight = 50, stack = true, close = true },
+['cagoule'] = { label = 'Cagoule', weight = 200, stack = true, close = true },
 ```
 
 ### `vox_temoins` : les PNJ témoins
@@ -122,6 +130,39 @@ Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's 
 5. **Pillage** : chacun vide des vitrines ou des casiers. Le braquage se termine tout seul au bout de 12 min
    (bijouterie) ou 15 min (banque) : les renforts bouclent le quartier.
 
+### `vox_justice` : garde à vue, prison, casier
+
+| Commande | Qui | Effet |
+|---|---|---|
+| `/gav [id] [minutes] [motif]` | police en service | Garde à vue au commissariat (20 min maximum), impossible d'en sortir |
+| `/prison [id] [mois] [motif]` | police ou juge, après jugement | Bolingbroke. 1 mois = 1 minute réelle |
+| `/liberer [id]` | police | Libère avant la fin |
+| `/casier [id]` | police | Les 10 dernières affaires de la personne |
+| `/peine` | tout le monde | Le temps qu'il te reste |
+
+- La personne doit être à côté de l'agent. Les peines sont gardées en base : **se déconnecter ne fait pas sortir de prison**.
+- **En prison** : des corvées (points jaunes sur la carte) réduisent la peine d'une minute chacune.
+- **Évasion** : sortir de la prison est possible, mais la police est prévenue et la peine est gelée. Rattrapé(e),
+  `/prison` rajoute des mois.
+- Tout est inscrit au casier judiciaire.
+
+### `vox_enlevements` : les enlèvements
+
+Appuie sur **G** à côté de quelqu'un :
+- **Ligoter** (avec des serflex) : la personne doit avoir les mains en l'air ou être à terre.
+- Ensuite : **escorter**, **mettre une cagoule** (écran noir), **mettre dans un véhicule** ou l'en sortir, **détacher**.
+- La personne ligotée ne peut ni courir, ni frapper, ni tirer, ni conduire.
+- Si un passant voit la scène, il peut appeler la police. **Sans témoin, personne ne sait rien.**
+
+### `vox_territoires` : les territoires des gangs
+
+- Chaque vente de drogue dans un quartier donne de l'**influence** au gang du vendeur (gangs de Qbox).
+- Le **chef** tape `/revendiquer` dans le quartier : il faut 20 ventes minimum, ou plus d'influence que le gang en place.
+- Vendre sur **son** territoire rapporte 20 % de plus.
+- Si quelqu'un d'autre **deale gros sur votre territoire**, tout le gang est prévenu.
+- L'influence baisse un peu chaque jour : un territoire, ça s'entretient.
+- `/territoire` (qui tient le quartier où tu es), `/territoires` (la liste), et un message quand tu entres sur un territoire.
+
 ## Installer le serveur sur ton PC (pour tester, gratuit)
 
 Il te faut GTA V sur PC et [FiveM](https://fivem.net) installés.
@@ -174,7 +215,11 @@ En jeu, dans le chat (touche **T**) :
 7. **Braquage** (2 policiers en service) : entre dans un 24/7, sors une arme et vise le commerçant.
    Pour la bijouterie ou la banque, donne-toi les objets avec `/giveitem` (repérage, carte d'accès, thermite,
    perceuse) ; pour tester seul, baisse `Equipe` et `MinPolice` dans `vox_braquages/config.lua`.
-8. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
+8. **Justice** : avec un policier en service, `/gav [id] 2 test` puis `/prison [id] 5 test`.
+9. **Enlèvement** : donne-toi des serflex (`/giveitem`), demande à un pote de lever les mains, appuie sur **G**.
+10. **Territoires** : il faut un gang Qbox (commande admin de Qbox pour en donner un), vendre 20 fois dans un
+    quartier, puis `/revendiquer`.
+11. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
 **Si quelque chose ne marche pas**, envoie-moi :
@@ -195,4 +240,6 @@ mais pas encore dans le vrai jeu. À vérifier au premier essai :
 - les modèles des plants (`bkr_prop_weed_...`) et leur hauteur sur le sol ;
 - le témoin qui sort son téléphone, et la vente aux passants (ils doivent s'arrêter et se tourner vers toi) ;
 - la position des 19 commerçants derrière leur comptoir ;
-- la zone de la bijouterie et le boîtier de chaque banque Fleeca, et la porte du coffre qui pivote.
+- la zone de la bijouterie et le boîtier de chaque banque Fleeca, et la porte du coffre qui pivote ;
+- les cellules du commissariat de Mission Row et les points de corvée de la prison (corrige avec `/justice_pos`) ;
+- les codes de quartiers des territoires (`Config.Zones`) et la touche G des enlèvements (si elle sert déjà à autre chose).
