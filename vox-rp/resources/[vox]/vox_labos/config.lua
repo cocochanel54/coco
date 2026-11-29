@@ -27,6 +27,13 @@ Config.Labos = {
         Interieur = vector4(1066.30, -3183.40, -39.16, 90.0),
         Cle = 'cle_ferme',
     },
+    {
+        Nom = 'l\'atelier d\'armes',
+        Type = 'atelier',                               -- l'établi est géré par vox_armes
+        Entree = vector4(1160.0, -330.0, 69.0, 0.0),    -- exemple à déplacer
+        Interieur = vector4(1165.00, -3196.60, -39.01, 90.0),
+        Cle = 'cle_atelier',
+    },
 }
 
 ---------------------------------------------------------------------------

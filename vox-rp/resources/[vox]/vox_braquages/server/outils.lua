@@ -172,6 +172,22 @@ function Outils.enregistrer(nom, periode)
     SetResourceKvp('historique_' .. nom, json.encode(recents))
 end
 
+-- Tirage pondéré dans une liste d'éléments qui ont un champ « poids »
+function Outils.tirage(liste)
+    local total = 0
+    for _, element in ipairs(liste) do
+        total = total + (element.poids or 1)
+    end
+    local tirage = math.random() * total
+    for _, element in ipairs(liste) do
+        tirage = tirage - (element.poids or 1)
+        if tirage <= 0 then
+            return element
+        end
+    end
+    return liste[#liste]
+end
+
 -- Anti-spam : une même action (cle) d'un joueur au maximum toutes les « secondes »
 local demandes = {}
 

@@ -74,6 +74,12 @@ function actions.thermite(nomType, lieu)
     end
 end
 
+function actions.cellules(nomType, lieu, regle)
+    if progression(regle.DureeCellules or 20, 'Tu forces les portes des cellules…', { dict = 'mini@repair', clip = 'fixing_a_ped' }) then
+        TriggerServerEvent('vox_braquages:gros:cellules', nomType, lieu)
+    end
+end
+
 function actions.piller(nomType, lieu, regle)
     if progression(regle.DureeButin, regle.TexteButin .. '…', regle.AnimButin) then
         TriggerServerEvent('vox_braquages:gros:piller', nomType, lieu)
@@ -81,9 +87,12 @@ function actions.piller(nomType, lieu, regle)
 end
 
 -- Quelle action est possible ici, et son texte d'aide
-local function actionPossible(regle, place, etat, distance)
+local function actionPossible(regle, place, etat, distance, position)
     if distance > place.Rayon then
         return nil
+    end
+    if etat and etat.etat == 'ouvert' and regle.Cellules and not etat.cellules and #(position - regle.Cellules) < 2.5 then
+        return 'cellules', '[E] Forcer les cellules de garde à vue'
     end
     if not etat then
         if (stock[regle.Reperage] or 0) > 0 then
@@ -134,7 +143,7 @@ CreateThread(function()
                         Outils.dessinerTexte(('Thermite : la porte cède dans %d s'):format(reste))
                     end
                     if not action and not occupe and not IsPedInAnyVehicle(moi, false) then
-                        action, texte = actionPossible(regle, place, etat, distance)
+                        action, texte = actionPossible(regle, place, etat, distance, position)
                         if action then
                             cible = { nomType = nomType, lieu = lieu, regle = regle }
                         end

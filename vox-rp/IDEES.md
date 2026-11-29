@@ -37,7 +37,7 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
   avec une entrée cachée (garage, ruelle, égout) et une clé ou un code.
 - ✅ **Territoires et guerres de la drogue** : un groupe revendique un quartier. Si un autre groupe y vend beaucoup,
   le propriétaire reçoit une notification. Contrôler un quartier donne de meilleurs prix.
-- 🔜 **Trafic d'armes** : fournisseurs, livraisons, pièces à assembler.
+- ✅ **Trafic d'armes** : fournisseur, livraisons à intercepter, atelier d'assemblage, numéros limés.
 - ✅ **QG des gangs et orgas** : zone, coffre partagé, alerte quand quelqu'un rôde (ou la police).
 - **Plusieurs gangs** avec leurs quartiers, leur hiérarchie et leurs alliances.
 
@@ -68,7 +68,7 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 
 ## Police, justice et prison
 
-- **Descente au commissariat** : seulement quand il y a beaucoup de policiers en service, pour libérer un
+- ✅ **Descente au commissariat** : seulement quand il y a beaucoup de policiers en service, pour libérer un
   gardé à vue ou récupérer des saisies (en quantité limitée). Préparation obligatoire, rare, sanctions lourdes
   si ça échoue. Voir les règles proposées plus bas.
 - ✅ **Garde à vue** pour les petits délits : quelques minutes en cellule au commissariat, puis libéré.
@@ -84,6 +84,19 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 - On ne récupère qu'une partie des saisies, jamais tout.
 - Le staff est prévenu automatiquement pour surveiller que ça reste RP.
 - En cas d'échec : peines de prison lourdes et casier judiciaire.
+
+## Ambulanciers : que personne ne s'ennuie
+
+- 🔜 Appels automatiques quand les ambulanciers sont en service : malaises, chutes, overdoses, noyades, blessés par balle
+  après une fusillade, avec mini-jeux de soins et transport à l'hôpital.
+- Les ambulanciers prévenus aussi des fusillades et des explosions.
+
+## Économie réaliste et progressive
+
+- 🔜 Pas de millionnaires du jour au lendemain : blanchiment de l'argent sale avec commission et plafond par jour.
+- 🔜 Réputation criminelle : on commence petit (deal, supérette), et les gros coups (bijouterie, banque, armes)
+  se débloquent avec l'expérience.
+- Tableau de tous les gains du serveur pour tout équilibrer au même endroit.
 
 ## Lancement
 

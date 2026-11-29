@@ -19,6 +19,16 @@ RegisterNetEvent('vox_braquages:indic', function()
             end,
         }
     end
+    if GetResourceState('vox_armes') == 'started' then
+        options[#options + 1] = {
+            title = 'Contacter le fournisseur d\'armes',
+            description = '« J\'ai un numéro. Mais tu ne l\'as pas eu par moi. »',
+            icon = 'gun',
+            onSelect = function()
+                TriggerEvent('vox_armes:fournisseur')
+            end,
+        }
+    end
     options[#options + 1] = {
         title = 'Et une carte d\'accès ?',
         description = '« Ça, je n\'en vends pas. Trouve-la toi-même. »',

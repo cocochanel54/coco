@@ -71,6 +71,11 @@ Les objets (plantations et braquages) doivent exister dans l'inventaire. Ajoute 
 ['base_chimique'] = { label = 'Base chimique', weight = 500, stack = true, close = true },
 ['reactif'] = { label = 'Réactif', weight = 300, stack = true, close = true },
 ['cristal'] = { label = 'Cristal', weight = 20, stack = true, close = true },
+-- Trafic d'armes et commissariat
+['pieces_legeres'] = { label = 'Pièces légères', weight = 300, stack = true, close = true },
+['pieces_lourdes'] = { label = 'Pièces lourdes', weight = 800, stack = true, close = true },
+['cle_atelier'] = { label = 'Clé de l\'atelier', weight = 10, stack = false, close = true, description = 'Avec une adresse griffonnée dessus.' },
+['plan_commissariat'] = { label = 'Plan du commissariat', weight = 50, stack = false, close = true },
 ```
 
 ### `vox_temoins` : les PNJ témoins
@@ -127,6 +132,11 @@ Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's 
 | Pillage | 12 vitrines | 6 casiers, avec une perceuse |
 | Butin | 1 500 à 3 000 $ par vitrine | 8 000 à 14 000 $ par casier |
 
+**Descente au commissariat** (même principe) : 1 par mois, 6 policiers en service minimum, 4 braqueurs, le plan du
+commissariat (`plan_commissariat`, chez l'indic) et une carte d'accès pour la salle des saisies. Une fois la sécurité
+coupée : **forcer les cellules** libère tous les gardés à vue, et on peut prendre **3 saisies** au hasard (drogue,
+arme, argent sale), pas plus. **Le staff est prévenu automatiquement** pour surveiller que ça reste RP.
+
 1. **L'indic** : utilise un `telephone_jetable` pour l'appeler. Il vend le repérage, la thermite et la perceuse,
    contre de l'argent sale. La **carte d'accès**, il n'en vend pas : il faut la trouver (colis mystère…).
    Le téléphone aussi se trouve dans les colis mystères.
@@ -152,6 +162,17 @@ Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's 
   la police reçoit une alerte approximative autour de l'entrée.
 - Le cristal se vend aux passants, plus cher que le cannabis. Produits et étapes inventés : pas de vraie recette.
 - Les entrées du fichier `vox_labos/config.lua` sont des **exemples** : place-les où tu veux avec `/labo_pos`.
+
+### `vox_armes` : le trafic d'armes
+
+- **Le fournisseur** : avec le téléphone jetable, menu de l'indic → « Contacter le fournisseur d'armes ».
+  Il ne travaille qu'avec les gangs et orgas. On commande une caisse de pièces (légères ou lourdes), payée d'avance
+  en argent sale. Une commande toutes les 30 minutes par joueur.
+- **La livraison** : quelques minutes plus tard, le point de dépôt s'affiche pour toi et ton gang. Vous avez 15 minutes.
+  **N'importe qui peut prendre la caisse** : un gang rival qui passe… ou la police, qui la saisit (prime).
+  Et une fois sur quatre, **un indic prévient la police** (zone approximative).
+- **L'atelier** (intérieur caché, clé `cle_atelier` chez l'indic) : on assemble pistolets, micro-SMG, fusils à pompe,
+  fusils d'assaut et munitions. Mini-jeu raté = pièces perdues. Les armes ont un **numéro de série limé**.
 
 ### `vox_qg` : les QG des gangs et des orgas
 
@@ -252,7 +273,9 @@ En jeu, dans le chat (touche **T**) :
 11. **Labo** : donne-toi `cle_labo`, 2 `base_chimique` et 1 `reactif`, va à l'entrée (exemple : près de l'hôpital
     de Sandy Shores), entre, puis **E** à la table.
 12. `/event incendie` : un cercle rouge apparaît. En policier, approche-toi d'un foyer et appuie sur **E**.
-13. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
+13. **Armes** : dans un gang, utilise le téléphone jetable → fournisseur. Pour tester vite, baisse `DelaiLivraison`
+    dans `vox_armes/config.lua`.
+14. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
 **Si quelque chose ne marche pas**, envoie-moi :
@@ -277,4 +300,5 @@ mais pas encore dans le vrai jeu. À vérifier au premier essai :
 - les cellules du commissariat de Mission Row et les points de corvée de la prison (corrige avec `/justice_pos`) ;
 - les codes de quartiers des territoires (`Config.Zones`) et la touche G des enlèvements (si elle sert déjà à autre chose) ;
 - l'arrivée dans les labos et la table de synthèse (si un intérieur est vide ou invisible, vérifie que `bob74_ipl` est lancé) ;
-- les zones des feux de forêt (le feu doit tomber dans les arbres, pas en ville ni dans l'eau).
+- les zones des feux de forêt (le feu doit tomber dans les arbres, pas en ville ni dans l'eau) ;
+- la salle des saisies du commissariat (`Centre`) et l'établi de l'atelier d'armes.

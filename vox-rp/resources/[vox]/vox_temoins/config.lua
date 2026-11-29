@@ -15,6 +15,8 @@ Config.Actes = {
     braquage = { Titre = 'Braquage', Rayon = 40.0, Vue = true, Chance = 90, Recharge = 60, Imprecision = 20.0 },
     -- Utilisé par vox_labos (odeur, explosion) : position approximative autour de l'entrée
     labo = { Titre = 'Labo clandestin', Rayon = 0.0, Vue = true, Chance = 100, Recharge = 60, Imprecision = 120.0 },
+    -- Utilisé par vox_armes (tuyau d'un indic sur une livraison) : zone large
+    armes = { Titre = 'Trafic d\'armes', Rayon = 0.0, Vue = true, Chance = 100, Recharge = 60, Imprecision = 150.0 },
     -- Utilisé par vox_justice pour prévenir la police d'une évasion
     evasion = { Titre = 'Évasion', Rayon = 0.0, Vue = true, Chance = 100, Recharge = 60, Imprecision = 0.0 },
 }

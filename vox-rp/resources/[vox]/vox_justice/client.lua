@@ -80,11 +80,13 @@ RegisterNetEvent('vox_justice:maj', function(reste, evade)
     end
 end)
 
-RegisterNetEvent('vox_justice:liberer', function(genre)
+RegisterNetEvent('vox_justice:liberer', function(genre, surPlace)
     peine = nil
     supprimerBlips()
     cacherAide()
-    teleporter(genre == 'gav' and Config.GardeAVue.Sortie or Config.Prison.Sortie)
+    if not surPlace then
+        teleporter(genre == 'gav' and Config.GardeAVue.Sortie or Config.Prison.Sortie)
+    end
 end)
 
 RegisterNetEvent('vox_justice:verifie', function()

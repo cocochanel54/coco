@@ -110,6 +110,38 @@ Config.GrosBraquages = {
     },
 }
 
+-- Descente au commissariat : libérer les gardés à vue, récupérer une partie des saisies
+--   TableButin : ce qu'on trouve dans la salle des saisies (au lieu de l'argent)
+--   Cellules   : où forcer les cellules de garde à vue
+--   PrevenirStaff : le staff est prévenu pour surveiller que ça reste RP
+Config.GrosBraquages.commissariat = {
+    Label = 'le commissariat',
+    Limite = 1,
+    Periode = 720,     -- 1 par mois (30 jours)
+    MinPolice = 6,
+    Equipe = 4,
+    Reperage = 'plan_commissariat',
+    Piratage = { Objet = 'carte_acces', Difficulte = { 'medium', 'hard', 'hard', 'hard' } },
+    Butins = 3,        -- dans la limite du raisonnable
+    DureeButin = 12,
+    TableButin = {
+        { poids = 3, objet = 'cannabis', quantite = { 5, 10 } },
+        { poids = 2, objet = 'cristal', quantite = { 2, 5 } },
+        { poids = 2, objet = 'WEAPON_PISTOL', quantite = 1 },
+        { poids = 3, objet = 'black_money', quantite = { 3000, 6000 } },
+    },
+    TexteButin = 'Fouiller la salle des saisies',
+    AnimButin = { dict = 'mini@repair', clip = 'fixing_a_ped' },
+    Cellules = vector3(459.53, -998.01, 24.91),
+    DureeCellules = 20,
+    PrevenirStaff = true,
+    DureeMax = 10,
+    Lieux = {
+        -- Centre = la salle des saisies (à vérifier en jeu, à corriger avec /braquage_pos)
+        { Nom = 'le commissariat de Mission Row', Centre = vector3(452.0, -984.0, 30.69), Rayon = 30.0 },
+    },
+}
+
 ---------------------------------------------------------------------------
 -- L'indic : on le contacte avec un téléphone jetable (objet à utiliser).
 -- Il vend le repérage et le matériel, contre de l'argent sale.
@@ -128,5 +160,8 @@ Config.Indic = {
         { Objet = 'cle_ferme', Label = 'Adresse et clé de la ferme cachée', Prix = 10000, Icone = 'cannabis' },
         { Objet = 'base_chimique', Label = 'Base chimique', Prix = 800, Icone = 'vial' },
         { Objet = 'reactif', Label = 'Réactif', Prix = 1200, Icone = 'vials' },
+        -- Trafic d'armes (vox_armes) et descente au commissariat
+        { Objet = 'cle_atelier', Label = 'Adresse et clé de l\'atelier d\'armes', Prix = 20000, Icone = 'screwdriver-wrench' },
+        { Objet = 'plan_commissariat', Label = 'Plan du commissariat et horaires des patrouilles', Prix = 30000, Icone = 'map' },
     },
 }

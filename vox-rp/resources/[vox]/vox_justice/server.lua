@@ -134,7 +134,7 @@ local function envoyer(src, c)
     })
 end
 
-local function liberer(c, raison)
+local function liberer(c, raison, surPlace)
     local p = peines[c]
     if not p then
         return
@@ -142,7 +142,7 @@ local function liberer(c, raison)
     peines[c] = nil
     MySQL.query.await('DELETE FROM vox_peines WHERE citizenid = ?', { c })
     if p.src and joueurConnecte(p.src) then
-        TriggerClientEvent('vox_justice:liberer', p.src, p.genre)
+        TriggerClientEvent('vox_justice:liberer', p.src, p.genre, surPlace)
         notifier(p.src, raison or 'Tu as purgé ta peine. Tu es libre.', 'success')
         parJoueur[p.src] = nil
     end
@@ -432,6 +432,18 @@ RegisterNetEvent('vox_justice:evasion', function()
             end
         end
     end
+end)
+
+-- Descente au commissariat (vox_braquages) : les cellules sont forcées, tous les gardés à vue sortent
+exports('LibererGardesAVue', function()
+    local liberes = 0
+    for c, p in pairs(peines) do
+        if p.genre == 'gav' and p.src then
+            liberer(c, 'Les portes des cellules ont été forcées : tu es libre… mais la police va te rechercher.', true)
+            liberes = liberes + 1
+        end
+    end
+    return liberes
 end)
 
 -- Pour les autres scripts : exports.vox_justice:EnPrison(source)
