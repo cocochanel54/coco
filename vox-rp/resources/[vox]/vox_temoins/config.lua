@@ -13,6 +13,8 @@ Config.Actes = {
     vente_drogue = { Titre = 'Deal de rue', Rayon = 25.0, Vue = true, Chance = 40, Recharge = 20, Imprecision = 40.0 },
     enlevement = { Titre = 'Enlèvement', Rayon = 40.0, Vue = true, Chance = 80, Recharge = 30, Imprecision = 50.0 },
     braquage = { Titre = 'Braquage', Rayon = 40.0, Vue = true, Chance = 90, Recharge = 60, Imprecision = 20.0 },
+    -- Utilisé par vox_justice pour prévenir la police d'une évasion
+    evasion = { Titre = 'Évasion', Rayon = 0.0, Vue = true, Chance = 100, Recharge = 60, Imprecision = 0.0 },
 }
 
 -- Secondes que met le témoin à appeler (s'il est neutralisé avant, l'appel n'arrive jamais)
