@@ -66,7 +66,8 @@ local function texteSur(valeur, longueur, defaut)
 end
 
 -- Envoie l'alerte aux policiers en service. Renvoie false si une alerte proche vient d'être envoyée.
--- Utilisable par les autres ressources serveur : exports.vox_temoins:Alerter('braquage', { position, zone, description })
+-- Utilisable par les autres ressources serveur :
+--   exports.vox_temoins:Alerter('braquage', { position, zone, description, exact = true, titre = 'Alarme' })
 local function alerter(acte, donnees)
     local regle = Config.Actes[acte]
     local position = vecteur(donnees.position)
@@ -84,16 +85,17 @@ local function alerter(acte, donnees)
     end
     recentes[#recentes + 1] = { acte = acte, position = position, heure = maintenant }
 
-    -- Le témoin donne un endroit approximatif
+    -- Le témoin donne un endroit approximatif ; une alarme donne l'endroit exact
+    local imprecision = donnees.exact and 0.0 or regle.Imprecision
     local angle = math.random() * 2 * math.pi
-    local ecart = math.random() * regle.Imprecision
+    local ecart = math.random() * imprecision
     compteur = compteur + 1
     local alerte = {
         id = 'temoin' .. compteur,
-        titre = 'Appel d\'un témoin : ' .. regle.Titre:lower(),
-        texte = ('%s près de %s. %s'):format(regle.Titre, texteSur(donnees.zone, 40, 'Los Santos'), texteSur(donnees.description, 120, '')),
+        titre = donnees.titre or ('Appel d\'un témoin : ' .. regle.Titre:lower()),
+        texte = ('%s près de %s. %s'):format(regle.Titre, texteSur(donnees.zone, 40, 'Los Santos'), texteSur(donnees.description, 160, '')),
         position = position + vector3(math.cos(angle) * ecart, math.sin(angle) * ecart, 0.0),
-        rayon = regle.Imprecision + 20.0,
+        rayon = imprecision + 20.0,
     }
     for _, id in ipairs(policiers()) do
         TriggerClientEvent('vox_temoins:alerte', id, alerte)
@@ -124,6 +126,15 @@ RegisterNetEvent('vox_temoins:signaler', function(acte, donnees)
     limites[cle] = os.time() + math.floor(regle.Recharge / 2)
     if #policiers() == 0 then
         return -- personne pour répondre à l'appel
+    end
+    local direct = donnees.direct == true and regle.Direct == true
+    if direct then
+        -- Détecteurs de tirs : alerte quasi immédiate, sans témoin à faire taire
+        local infos = { position = position, zone = donnees.zone, description = donnees.description, titre = 'Détecteur de tirs' }
+        SetTimeout(math.random(Config.DelaiDirect[1], Config.DelaiDirect[2]) * 1000, function()
+            alerter(acte, infos)
+        end)
+        return
     end
     if not donnees.certain and math.random(100) > regle.Chance then
         return -- le témoin a préféré ne pas s'en mêler

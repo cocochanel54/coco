@@ -7,7 +7,9 @@ Config = {}
 --   Recharge    : secondes avant qu'un même joueur puisse déclencher un nouveau signalement de ce type
 --   Imprecision : le point envoyé à la police est décalé jusqu'à cette distance (le témoin n'est pas un GPS)
 Config.Actes = {
-    tirs = { Titre = 'Coups de feu', Rayon = 80.0, Vue = false, Chance = 75, Recharge = 30, Imprecision = 60.0 },
+    -- Direct = true : sans silencieux, la police est prévenue tout de suite (détecteurs de tirs), même sans témoin.
+    -- Avec un silencieux, il faut un témoin tout près (Rayon x RayonSilencieux).
+    tirs = { Titre = 'Coups de feu', Rayon = 80.0, Vue = false, Chance = 75, Recharge = 30, Imprecision = 60.0, Direct = true, RayonSilencieux = 0.25 },
     vente_drogue = { Titre = 'Deal de rue', Rayon = 25.0, Vue = true, Chance = 40, Recharge = 20, Imprecision = 40.0 },
     enlevement = { Titre = 'Enlèvement', Rayon = 40.0, Vue = true, Chance = 80, Recharge = 30, Imprecision = 50.0 },
     braquage = { Titre = 'Braquage', Rayon = 40.0, Vue = true, Chance = 90, Recharge = 60, Imprecision = 20.0 },
@@ -15,6 +17,9 @@ Config.Actes = {
 
 -- Secondes que met le témoin à appeler (s'il est neutralisé avant, l'appel n'arrive jamais)
 Config.DelaiAppel = { 10, 25 }
+
+-- Secondes avant qu'une alerte directe (coups de feu sans silencieux, alarme) arrive à la police
+Config.DelaiDirect = { 2, 5 }
 
 -- Durée (secondes) pendant laquelle l'alerte reste sur la carte des policiers
 Config.DureeAlerte = 180

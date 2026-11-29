@@ -55,9 +55,12 @@ Les objets doivent exister dans l'inventaire. Ajoute ces lignes dans `ox_invento
 
 Les passants ne sont plus des décors : s'ils voient ou entendent quelque chose de suspect, ils peuvent appeler la police.
 
-- **Coups de feu** : détectés automatiquement. Avec un silencieux, il faut être tout près pour être entendu.
-  Les policiers en service qui tirent ne déclenchent rien, ni le stand de tir d'Ammu-Nation.
-- **Le témoin met 10 à 25 secondes à appeler** (il sort son téléphone). S'il est neutralisé avant, la police ne saura rien.
+- **Coups de feu sans silencieux** : la police est prévenue **directement**, en quelques secondes (détecteurs de tirs),
+  même sans témoin. Si un passant a vu la scène, il ajoute une description.
+- **Coups de feu avec silencieux** : il faut un témoin tout près, sinon personne ne saura rien.
+- Les policiers en service qui tirent ne déclenchent rien, ni le stand de tir d'Ammu-Nation.
+- **Pour le reste, le témoin met 10 à 25 secondes à appeler** (il sort son téléphone). S'il est neutralisé avant,
+  la police ne saura rien.
 - **Personne autour = pas d'alerte** (enlèvement discret possible, par exemple).
 - **Description vague** : homme ou femme, à pied ou le type de véhicule et sa couleur (parfois seulement l'un des deux).
   Jamais la plaque ni le visage. Le point envoyé à la police est approximatif.
@@ -73,6 +76,21 @@ Les passants ne sont plus des décors : s'ils voient ou entendent quelque chose 
 - Un même passant n'achète qu'une fois toutes les 10 minutes. Interdit près du commissariat.
 - Il faut au moins 1 policier en service (sinon « c'est trop calme ce soir »).
 - Les ventes sont comptées par quartier : ça servira aux guerres de territoires.
+
+### `vox_braquages` : les braquages de commerces
+
+Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's Liquor).
+
+- **Pointe une arme sur lui** : il lève les mains et vide la caisse. Reste dans le magasin 45 secondes.
+  Si tu pars avant, il garde l'argent.
+- **L'alarme prévient la police tout de suite**, avec le nom et la position exacte du magasin.
+- **Les caméras** donnent une description (homme ou femme, masqué ou à visage découvert)…
+  sauf pendant une panne de courant : aucune image.
+- **Règles** : 3 braquages de supérette par 24 h sur tout le serveur, au moins 2 policiers en service,
+  et un magasin braqué reste vide 4 h. Ces limites sont gardées même si le serveur redémarre.
+- Butin : 1 500 à 3 500 $ d'argent sale.
+- Si un commerçant est mal placé (dans un mur, à côté du comptoir), mets-toi au bon endroit et tape
+  `/braquage_pos` (admins) : la position s'affiche, à copier dans `vox_braquages/config.lua`.
 
 ## Installer le serveur sur ton PC (pour tester, gratuit)
 
@@ -123,7 +141,8 @@ En jeu, dans le chat (touche **T**) :
    Pour tester vite, mets `Duree = 5` dans la config des plantations.
 6. **Témoins et deal** (mets un deuxième joueur en policier en service, ou toi-même) : tire en l'air en pleine rue,
    l'alerte arrive chez la police 10 à 25 secondes après. Avec du cannabis, approche un passant et appuie sur **E**.
-7. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
+7. **Braquage** (2 policiers en service) : entre dans un 24/7, sors une arme et vise le commerçant.
+8. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
 **Si quelque chose ne marche pas**, envoie-moi :
@@ -142,4 +161,5 @@ mais pas encore dans le vrai jeu. À vérifier au premier essai :
 - les objets donnés par le colis (`lockpick`, `armour`) et l'argent sale du convoi (`black_money`) doivent exister dans l'inventaire du serveur ;
 - la conduite du fourgon par les PNJ et la réaction des gardes ;
 - les modèles des plants (`bkr_prop_weed_...`) et leur hauteur sur le sol ;
-- le témoin qui sort son téléphone, et la vente aux passants (ils doivent s'arrêter et se tourner vers toi).
+- le témoin qui sort son téléphone, et la vente aux passants (ils doivent s'arrêter et se tourner vers toi) ;
+- la position des 19 commerçants derrière leur comptoir.

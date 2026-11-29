@@ -49,7 +49,8 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 | Commerce d'un joueur (concession, garage…) | 1 par semaine | oui | oui |
 | Commissariat | 1 par mois | oui | oui, beaucoup |
 
-- 🔜 Commerces PNJ : supérette, bijouterie, banque…
+- ✅ Supérettes (19 magasins) : alarme immédiate, caméras, limites gardées après un redémarrage
+- 🔜 Bijouterie et banque (avec préparation)
 - Entreprises de joueurs : concession, garage des mécanos…
 - Prises d'otages bien encadrées : négociation avec la police, revendications, fin qui dépend des joueurs.
 - La panne de courant coupe les caméras : `exports.vox_events:EnPanne()` est déjà prêt pour les braquages.
@@ -57,6 +58,7 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 ## Des PNJ utiles : témoins et clients
 
 - ✅ **Vente de drogue aux PNJ** : on peut vendre dans la rue. Si un autre PNJ voit la vente, il peut appeler la police.
+- ✅ **Coups de feu sans silencieux** : la police est prévenue directement, même sans témoin.
 - ✅ **Les PNJ appellent la police** quand ils voient quelque chose de suspect : coups de feu, enlèvement…
 - ✅ **Témoignages** : un témoin donne le type de véhicule et sa couleur, sans plus (pas la plaque, pas le visage).
 - **Enlèvements** : possibles, et sans alerte si personne n'a rien vu (les témoins sont prêts, il reste à coder l'enlèvement lui-même).

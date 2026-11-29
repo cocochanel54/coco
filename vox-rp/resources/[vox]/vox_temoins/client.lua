@@ -95,6 +95,7 @@ local recharges = {}
 --   exports.vox_temoins:ActeSuspect('braquage')
 --   exports.vox_temoins:ActeSuspect('vente_drogue', { exclure = { pedAcheteur } })
 --   exports.vox_temoins:ActeSuspect('vente_drogue', { temoin = ped, certain = true }) -- ce PNJ appelle à coup sûr
+--   exports.vox_temoins:ActeSuspect('tirs', { direct = true }) -- alerte même sans témoin (si l'acte l'autorise)
 -- Renvoie true si un témoin a été trouvé
 local function acteSuspect(acte, options)
     options = options or {}
@@ -122,17 +123,26 @@ local function acteSuspect(acte, options)
         end
         temoin, voit = chercherTemoin(regle, options.rayon or regle.Rayon, exclus)
     end
-    if not temoin then
+    local direct = options.direct == true and regle.Direct == true
+    if not temoin and not direct then
         return false -- personne n'a rien vu : pas d'alerte
     end
 
     recharges[acte] = maintenant + regle.Recharge * 1000
+    local description
+    if temoin then
+        description = decrire(moi, voit)
+    else
+        description = 'Détecteur de tirs : aucun témoin visuel.'
+    end
     TriggerServerEvent('vox_temoins:signaler', acte, {
         position = position,
         zone = GetLabelText(GetNameOfZone(position.x, position.y, position.z)),
-        description = decrire(moi, voit),
-        temoin = NetworkGetEntityIsNetworked(temoin) and NetworkGetNetworkIdFromEntity(temoin) or nil,
+        description = description,
+        -- Alerte directe : personne ne téléphone, on ne peut donc pas l'empêcher
+        temoin = (not direct and NetworkGetEntityIsNetworked(temoin)) and NetworkGetNetworkIdFromEntity(temoin) or nil,
         certain = options.certain == true,
+        direct = direct,
     })
     return true
 end
@@ -149,9 +159,13 @@ CreateThread(function()
         if IsPedArmed(ped, 4) then -- 4 = armes à feu
             if IsPedShooting(ped) then
                 local regle = Config.Actes.tirs
-                -- Avec un silencieux, il faut être tout près pour entendre
-                local rayon = IsPedCurrentWeaponSilenced(ped) and regle.Rayon * 0.25 or regle.Rayon
-                acteSuspect('tirs', { rayon = rayon })
+                if IsPedCurrentWeaponSilenced(ped) then
+                    -- Avec un silencieux, il faut un témoin tout près
+                    acteSuspect('tirs', { rayon = regle.Rayon * regle.RayonSilencieux })
+                else
+                    -- Sans silencieux : la police est prévenue directement
+                    acteSuspect('tirs', { direct = true })
+                end
             end
             Wait(0)
         else
