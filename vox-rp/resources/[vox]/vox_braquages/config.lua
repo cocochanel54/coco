@@ -16,7 +16,6 @@ Config.Types = {
         RechargeMagasin = 240,
         Butin = { 1500, 3500 },
     },
-    -- Bientôt : bijouterie (1 par jour, préparation), banque (1 par semaine, préparation)
 }
 
 -- Distance maximum (mètres) : si le braqueur s'éloigne avant la fin, le braquage échoue
@@ -51,4 +50,78 @@ Config.Magasins = {
     { Nom = 'Rob\'s Liquor de la Great Ocean Highway', Type = 'superette', Coords = vector4(-2966.39, 391.42, 15.04, 87.48) },
     { Nom = 'Rob\'s Liquor de la Route 68', Type = 'superette', Coords = vector4(1165.17, 2710.88, 38.16, 179.43) },
     { Nom = 'Rob\'s Liquor d\'El Rancho', Type = 'superette', Coords = vector4(1134.2, -982.91, 46.42, 277.24) },
+}
+
+---------------------------------------------------------------------------
+-- Gros braquages : il faut tout préparer
+--   Reperage  : objet acheté à l'indic, utilisé pour lancer le braquage
+--   Piratage  : carte d'accès (volée) + mini-jeu. Raté = carte grillée
+--   Porte     : thermite sur la porte du coffre, puis attente (banque)
+--   Outil     : objet à avoir sur soi pour piller (perceuse pour les casiers)
+--   Equipe    : braqueurs présents sur place au lancement (policiers non comptés)
+--   Butins    : nombre de vitrines / casiers à vider, chacun rapporte ArgentButin
+--   DureeMax  : minutes avant que le braquage se termine tout seul
+---------------------------------------------------------------------------
+Config.GrosBraquages = {
+    bijouterie = {
+        Label = 'la bijouterie',
+        Limite = 1,
+        Periode = 24,      -- 1 par jour
+        MinPolice = 4,
+        Equipe = 3,
+        Reperage = 'infos_bijouterie',
+        Piratage = { Objet = 'carte_acces', Difficulte = { 'easy', 'medium', 'medium', 'hard' } },
+        Butins = 12,
+        DureeButin = 6,
+        ArgentButin = { 1500, 3000 },
+        TexteButin = 'Casser une vitrine',
+        AnimButin = { dict = 'missheist_jewel', clip = 'smash_case' },
+        DureeMax = 12,
+        Lieux = {
+            { Nom = 'la bijouterie Vangelico de Rockford Hills', Centre = vector3(-622.0, -231.0, 38.06), Rayon = 10.0 },
+        },
+    },
+
+    banque = {
+        Label = 'une banque',
+        Limite = 1,
+        Periode = 168,     -- 1 par semaine (toutes les banques Fleeca ensemble)
+        MinPolice = 5,
+        Equipe = 4,
+        Reperage = 'infos_banque',
+        Piratage = { Objet = 'carte_acces', Difficulte = { 'medium', 'medium', 'hard', 'hard' } },
+        Porte = { Objet = 'thermite', Delai = 30, Modele = 'v_ilev_gb_vauldr' },
+        Outil = 'perceuse',
+        Butins = 6,
+        DureeButin = 15,
+        ArgentButin = { 8000, 14000 },
+        TexteButin = 'Percer un casier',
+        AnimButin = { dict = 'anim@heists@fleeca_bank@drilling', clip = 'drill_straight_idle' },
+        DureeMax = 15,
+        -- Centre = le boîtier à côté de la porte du coffre (positions reprises des configs communautaires, à vérifier)
+        Lieux = {
+            { Nom = 'la Fleeca de Legion Square', Centre = vector3(146.92, -1046.11, 29.36), Rayon = 8.0 },
+            { Nom = 'la Fleeca de Hawick Avenue', Centre = vector3(311.15, -284.49, 54.16), Rayon = 8.0 },
+            { Nom = 'la Fleeca de Burton', Centre = vector3(-353.82, -55.37, 49.03), Rayon = 8.0 },
+            { Nom = 'la Fleeca de Rockford Hills', Centre = vector3(-1210.77, -336.57, 37.78), Rayon = 8.0 },
+            { Nom = 'la Fleeca de la Great Ocean Highway', Centre = vector3(-2956.55, 481.74, 15.69), Rayon = 8.0 },
+            { Nom = 'la Fleeca de la Route 68', Centre = vector3(1176.86, 2711.91, 38.09), Rayon = 8.0 },
+        },
+    },
+}
+
+---------------------------------------------------------------------------
+-- L'indic : on le contacte avec un téléphone jetable (objet à utiliser).
+-- Il vend le repérage et le matériel, contre de l'argent sale.
+-- La carte d'accès, elle, ne s'achète pas : il faut la trouver (colis mystère…).
+---------------------------------------------------------------------------
+Config.Indic = {
+    Telephone = 'telephone_jetable',
+    Paiement = 'black_money',
+    Articles = {
+        { Objet = 'infos_bijouterie', Label = 'Repérage de la bijouterie', Prix = 8000, Icone = 'gem' },
+        { Objet = 'infos_banque', Label = 'Repérage d\'une banque Fleeca', Prix = 20000, Icone = 'building-columns' },
+        { Objet = 'thermite', Label = 'Thermite', Prix = 6000, Icone = 'fire' },
+        { Objet = 'perceuse', Label = 'Perceuse industrielle', Prix = 10000, Icone = 'screwdriver-wrench' },
+    },
 }

@@ -42,13 +42,20 @@ nombre de joueurs nécessaire, lieux…
 - La police en service qui saisit un plant touche une prime.
 - 8 plants maximum par personnage. Tout se règle dans `resources/[vox]/vox_plantations/config.lua`.
 
-Les objets doivent exister dans l'inventaire. Ajoute ces lignes dans `ox_inventory/data/items.lua`
+Les objets (plantations et braquages) doivent exister dans l'inventaire. Ajoute ces lignes dans `ox_inventory/data/items.lua`
 (dans la liste, avant la dernière accolade `}`) :
 
 ```lua
 ['graine_cannabis'] = { label = 'Graine de cannabis', weight = 10, stack = true, close = true, description = 'À planter dans un coin discret, en pleine terre.' },
 ['engrais'] = { label = 'Engrais', weight = 500, stack = true, close = true },
 ['cannabis'] = { label = 'Cannabis', weight = 20, stack = true, close = true },
+-- Pour les braquages
+['telephone_jetable'] = { label = 'Téléphone jetable', weight = 150, stack = false, close = true, description = 'Un seul numéro enregistré : l\'indic.' },
+['infos_bijouterie'] = { label = 'Repérage : bijouterie', weight = 10, stack = true, close = true },
+['infos_banque'] = { label = 'Repérage : banque Fleeca', weight = 10, stack = true, close = true },
+['carte_acces'] = { label = 'Carte d\'accès', weight = 10, stack = true, close = true },
+['thermite'] = { label = 'Thermite', weight = 1000, stack = true, close = true },
+['perceuse'] = { label = 'Perceuse industrielle', weight = 4000, stack = false, close = true },
 ```
 
 ### `vox_temoins` : les PNJ témoins
@@ -91,6 +98,29 @@ Un commerçant attend derrière le comptoir de 19 supérettes (24/7, LTD, Rob's 
 - Butin : 1 500 à 3 500 $ d'argent sale.
 - Si un commerçant est mal placé (dans un mur, à côté du comptoir), mets-toi au bon endroit et tape
   `/braquage_pos` (admins) : la position s'affiche, à copier dans `vox_braquages/config.lua`.
+
+**Bijouterie et banques : il faut tout préparer.**
+
+| | Bijouterie Vangelico | Banques Fleeca (6) |
+|---|---|---|
+| Limite | 1 par jour | 1 par semaine (toutes les Fleeca ensemble) |
+| Policiers en service | 4 minimum | 5 minimum |
+| Équipe sur place | 3 braqueurs minimum | 4 braqueurs minimum |
+| Repérage (acheté à l'indic) | `infos_bijouterie` | `infos_banque` |
+| Piratage | carte d'accès + mini-jeu | carte d'accès + mini-jeu |
+| Porte du coffre | — | thermite, puis 30 s d'attente |
+| Pillage | 12 vitrines | 6 casiers, avec une perceuse |
+| Butin | 1 500 à 3 000 $ par vitrine | 8 000 à 14 000 $ par casier |
+
+1. **L'indic** : utilise un `telephone_jetable` pour l'appeler. Il vend le repérage, la thermite et la perceuse,
+   contre de l'argent sale. La **carte d'accès**, il n'en vend pas : il faut la trouver (colis mystère…).
+   Le téléphone aussi se trouve dans les colis mystères.
+2. **Sur place**, avec toute l'équipe : celui qui a le repérage appuie sur **E** pour lancer.
+   **L'alarme prévient la police immédiatement.**
+3. **Piratage** : un mini-jeu (appuie sur **E** au bon moment). Raté = la carte est grillée, il en faut une autre.
+4. **Banque** : thermite sur la porte du coffre, 30 secondes, la porte s'ouvre.
+5. **Pillage** : chacun vide des vitrines ou des casiers. Le braquage se termine tout seul au bout de 12 min
+   (bijouterie) ou 15 min (banque) : les renforts bouclent le quartier.
 
 ## Installer le serveur sur ton PC (pour tester, gratuit)
 
@@ -142,6 +172,8 @@ En jeu, dans le chat (touche **T**) :
 6. **Témoins et deal** (mets un deuxième joueur en policier en service, ou toi-même) : tire en l'air en pleine rue,
    l'alerte arrive chez la police 10 à 25 secondes après. Avec du cannabis, approche un passant et appuie sur **E**.
 7. **Braquage** (2 policiers en service) : entre dans un 24/7, sors une arme et vise le commerçant.
+   Pour la bijouterie ou la banque, donne-toi les objets avec `/giveitem` (repérage, carte d'accès, thermite,
+   perceuse) ; pour tester seul, baisse `Equipe` et `MinPolice` dans `vox_braquages/config.lua`.
 8. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
@@ -162,4 +194,5 @@ mais pas encore dans le vrai jeu. À vérifier au premier essai :
 - la conduite du fourgon par les PNJ et la réaction des gardes ;
 - les modèles des plants (`bkr_prop_weed_...`) et leur hauteur sur le sol ;
 - le témoin qui sort son téléphone, et la vente aux passants (ils doivent s'arrêter et se tourner vers toi) ;
-- la position des 19 commerçants derrière leur comptoir.
+- la position des 19 commerçants derrière leur comptoir ;
+- la zone de la bijouterie et le boîtier de chaque banque Fleeca, et la porte du coffre qui pivote.

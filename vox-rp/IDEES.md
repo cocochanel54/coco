@@ -50,7 +50,8 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 | Commissariat | 1 par mois | oui | oui, beaucoup |
 
 - ✅ Supérettes (19 magasins) : alarme immédiate, caméras, limites gardées après un redémarrage
-- 🔜 Bijouterie et banque (avec préparation)
+- ✅ Bijouterie et banques Fleeca : repérage chez l'indic, carte d'accès à trouver, piratage, thermite, perceuse, équipe minimum
+- Plus tard : un receleur pour revendre des bijoux, la Pacific Standard (gros casse), un indic en chair et en os caché en ville
 - Entreprises de joueurs : concession, garage des mécanos…
 - Prises d'otages bien encadrées : négociation avec la police, revendications, fin qui dépend des joueurs.
 - La panne de courant coupe les caméras : `exports.vox_events:EnPanne()` est déjà prêt pour les braquages.

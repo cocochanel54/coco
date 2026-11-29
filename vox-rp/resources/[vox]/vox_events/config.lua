@@ -64,6 +64,9 @@ Config.Evenements = {
             { poids = 6, argent = { 1500, 4000 } },
             { poids = 2, objet = 'lockpick', quantite = 3 },
             { poids = 2, objet = 'armour', quantite = 1 },
+            -- Rares : pour préparer les gros braquages
+            { poids = 1, objet = 'carte_acces', quantite = 1 },
+            { poids = 1, objet = 'telephone_jetable', quantite = 1 },
         },
     },
 
