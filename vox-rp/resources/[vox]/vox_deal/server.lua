@@ -63,6 +63,24 @@ local function payer(src, montant)
     end
 end
 
+-- Bonus de prix : vendre sur son territoire (vox_territoires) et soirée bonus (vox_events)
+local function multiplicateur(src, zone)
+    local total = 1.0
+    if GetResourceState('vox_territoires') == 'started' then
+        local ok, bonus = pcall(function()
+            return exports.vox_territoires:BonusPrix(src, zone)
+        end)
+        if ok and type(bonus) == 'number' then
+            total = total * bonus
+        end
+    end
+    local soiree = GlobalState.voxBonus
+    if type(soiree) == 'table' and soiree.genre == 'deal' and type(soiree.multiplicateur) == 'number' then
+        total = total * soiree.multiplicateur
+    end
+    return total
+end
+
 local function erreur(message)
     return { resultat = 'erreur', message = message }
 end
@@ -123,16 +141,21 @@ lib.callback.register('vox_deal:proposer', function(src, netId, infos)
     if not retirer(src, produit.Objet, quantite) then
         return erreur('Tu n\'as rien à vendre.')
     end
+    local zone = type(infos) == 'table' and type(infos.zone) == 'string' and infos.zone:sub(1, 16) or '?'
     local montant = 0
     for _ = 1, quantite do
         montant = montant + math.random(produit.Prix[1], produit.Prix[2])
     end
+    montant = math.floor(montant * multiplicateur(src, zone))
     payer(src, montant)
     if netId then
         dejaServis[netId] = maintenant + Config.MemeClient
     end
-    local zone = type(infos) == 'table' and type(infos.zone) == 'string' and infos.zone:sub(1, 16) or '?'
     ventesParZone[zone] = (ventesParZone[zone] or 0) + quantite
+    -- Les ventes donnent de l'influence au gang du vendeur dans ce quartier
+    if GetResourceState('vox_territoires') == 'started' then
+        TriggerEvent('vox_territoires:vente', src, zone, quantite)
+    end
     return { resultat = 'accepte', quantite = quantite, montant = montant, label = produit.Label }
 end)
 
