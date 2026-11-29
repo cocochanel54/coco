@@ -42,6 +42,11 @@ def T(fr, en):
     return en if LANG == "en" else fr
 
 
+def US_UK(us, uk):
+    """En anglais : version américaine (fichiers en $) ou britannique (fichiers en £)."""
+    return us if CURRENCY == "USD" else uk
+
+
 # Formats monétaires (les noms EUR… sont historiques : le symbole suit la devise choisie)
 if LANG == "fr":
     EUR = f'#,##0.00 "{SYMBOL}";-#,##0.00 "{SYMBOL}";"-"'
@@ -56,7 +61,7 @@ else:
     EUR_TILE = f'"{SYMBOL}"#,##0;-"{SYMBOL}"#,##0;"{SYMBOL}"0'
     AXIS = f'"{SYMBOL}"#,##0'
     DATE = "mm-dd-yy"        # format de date intégré : s'affiche selon le pays de l'acheteur
-    DATE_SHORT = "d mmm"     # « 4 Jan » : clair aux États-Unis comme au Royaume-Uni
+    DATE_SHORT = "mmm d" if CURRENCY == "USD" else "d mmm"   # « Jan 4 » ou « 4 Jan »
 PCT = "0%"
 
 

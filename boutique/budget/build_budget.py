@@ -108,7 +108,7 @@ def example_transactions(year):
         add(m, 2, T("Salle de sport", "Gym"), CAT("Sport / loisirs"), 29.9)
         add(m, 27, T("Virement vers le livret", "Transfer to savings"), CAT("Épargne"), 200)
         for _ in range(5):
-            add(m, rnd.randint(1, 28), rnd.choice([T("Supermarché", "Supermarket"), T("Marché", "Farmers market"),
+            add(m, rnd.randint(1, 28), rnd.choice([T("Supermarché", "Supermarket"), T("Marché", US_UK("Farmers market", "Market")),
                                                    T("Primeur", "Greengrocer"), T("Supermarché", "Supermarket")]),
                 CAT("Courses alimentaires"), rnd.uniform(38, 105))
         for _ in range(rnd.randint(1, 3)):
@@ -117,14 +117,14 @@ def example_transactions(year):
                                                    T("Café entre amis", "Coffee with friends")]),
                 CAT("Restaurants / livraisons"), rnd.uniform(12, 48))
         for _ in range(3):
-            add(m, rnd.randint(1, 28), T("Plein d'essence", "Gas"), CAT("Carburant / transports"),
+            add(m, rnd.randint(1, 28), T("Plein d'essence", US_UK("Gas", "Petrol")), CAT("Carburant / transports"),
                 rnd.uniform(42, 62))
         if rnd.random() < 0.7:
             add(m, rnd.randint(1, 28), T("Pharmacie", "Pharmacy"), CAT("Santé / pharmacie"), rnd.uniform(8, 32))
             add(m, rnd.randint(1, 28), T("Remboursement Sécu", "Health insurance refund"), CAT("Remboursements"),
                 rnd.uniform(15, 25))
         if rnd.random() < 0.6:
-            add(m, rnd.randint(1, 28), rnd.choice([T("Cinéma", "Movies"), T("Sortie", "Night out"),
+            add(m, rnd.randint(1, 28), rnd.choice([T("Cinéma", US_UK("Movies", "Cinema")), T("Sortie", "Night out"),
                                                    T("Concert", "Concert")]),
                 CAT("Sport / loisirs"), rnd.uniform(12, 40))
         if rnd.random() < 0.5:
@@ -141,9 +141,9 @@ def example_transactions(year):
             add(m, rnd.randint(1, 28), T("Cadeau d'anniversaire", "Birthday gift"), CAT("Cadeaux"),
                 rnd.uniform(20, 45))
     add(4, 18, T("Révision voiture", "Car service"), CAT("Entretien voiture"), 185)
-    add(10, 9, T("Pneus", "Tires"), CAT("Entretien voiture"), 140)
-    add(7, 20, T("Acompte location vacances", "Vacation rental deposit"), CAT("Vacances"), 250)
-    add(8, 4, T("Vacances", "Summer vacation"), CAT("Vacances"), 640)
+    add(10, 9, T("Pneus", US_UK("Tires", "Tyres")), CAT("Entretien voiture"), 140)
+    add(7, 20, T("Acompte location vacances", US_UK("Vacation rental deposit", "Holiday let deposit")), CAT("Vacances"), 250)
+    add(8, 4, T("Vacances", US_UK("Summer vacation", "Summer holiday")), CAT("Vacances"), 640)
     add(12, 15, T("Prime de fin d'année", "Year-end bonus"), CAT("Prime / 13e mois"), 1200)
     add(12, 18, T("Cadeaux de Noël", "Christmas gifts"), CAT("Cadeaux"), 260)
     add(6, 14, T("Vente d'objets d'occasion", "Sold used items"), CAT("Revenus complémentaires"), 85)

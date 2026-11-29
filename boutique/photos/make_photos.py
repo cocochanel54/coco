@@ -58,6 +58,12 @@ CAPTURES = {
         "bilan": ("Qui doit combien", None),
         "depenses": ("Une ligne par dépense commune", 0.55),
     }),
+    "mariage": ("mariage/Organisation_mariage_exemple.xlsx", {
+        "tdb": ("Marge restante", None),
+        "budget": ("Budget et prestataires", 0.6),
+        "invites": ("Liste des invités", 0.62),
+        "retro": ("Semaines", 0.56),
+    }),
 }
 
 XCU = XCU.replace("fr-FR", T("fr-FR", "en-US"))
@@ -76,6 +82,17 @@ CAPTURES_EN = {
     "comptes": ("en/comptes/Shared_Expenses_for_Two_USD_example.xlsx", {
         "bilan": ("Who owes whom", None),
         "depenses": ("One row per shared expense", 0.55),
+    }),
+    "menus": ("en/menus/Meal_Planner_Grocery_List_US_example.xlsx", {
+        "semaine": ("MEALS PLANNED", None),
+        "liste": ("Other items", 1.05),
+        "recettes": ("My recipes", 0.95),
+    }),
+    "mariage": ("en/mariage/Wedding_Planner_USD_example.xlsx", {
+        "tdb": ("Budget left", None),
+        "budget": ("Budget & vendors", 0.6),
+        "invites": ("PEOPLE INVITED", 0.62),
+        "retro": ("Due by", 0.56),
     }),
 }
 CAPTURES = T(CAPTURES, CAPTURES_EN)
@@ -152,6 +169,27 @@ PHOTOS = {
                                         ("Remboursements suivis", 150, 725)]),
         dict(kind="howto", name="04-comment-ca-marche", product="Comptes à deux"),
     ],
+    "mariage": [
+        dict(kind="cover", name="01-couverture", pill="Modèle Excel & Google Sheets",
+             title="Organisation de mariage",
+             sub="Budget, invités, plan de table et rétroplanning : tout votre mariage dans un seul fichier.",
+             bullets=["Tableau de bord et compte à rebours", "Budget par prestataire", "Invités, réponses et menus",
+                      "40 tâches déjà prêtes"],
+             windows=[("tdb", 500, 70, 640, 430), ("invites", 620, 480, 520, 330)]),
+        dict(kind="wide", name="02-tableau-de-bord", title="Votre mariage en un coup d'œil",
+             sub="Compte à rebours, budget, réponses des invités et prochaines tâches.", shot="tdb",
+             callouts=[("Tout se met à jour tout seul", 700, 790)]),
+        dict(kind="wide", name="03-budget", title="Gardez le contrôle du budget",
+             sub="Prévu, coût final, déjà payé : le reste à payer se calcule pour chaque prestataire.",
+             shot="budget", callouts=[("Reste à payer calculé tout seul", 640, 790)]),
+        dict(kind="wide", name="04-invites", title="Invités : réponses, menus et tables",
+             sub="Une ligne par foyer, et le décompte se fait tout seul.", shot="invites",
+             callouts=[("Réponses et menus en liste", 660, 790)]),
+        dict(kind="wide", name="05-retroplanning", title="Un rétroplanning de 40 tâches",
+             sub="De 12 mois avant jusqu'après le grand jour, avec les dates calculées pour vous.", shot="retro",
+             callouts=[("Cochez ce qui est fait", 120, 790), ("Retards en rouge", 780, 790)]),
+        dict(kind="howto", name="06-comment-ca-marche", product="Organisation de mariage"),
+    ],
     "pack": [
         dict(kind="pack", name="01-couverture"),
         dict(kind="howto", name="02-comment-ca-marche", product="Pack des 4 modèles"),
@@ -206,6 +244,48 @@ PHOTOS_EN = {
              sub="50/50, by income or a custom percentage: each person's share is calculated.",
              shot="depenses", callouts=[("Custom split on any row", 600, 640), ("Paybacks tracked", 150, 725)]),
         dict(kind="howto", name="04-how-it-works", product="Shared Expenses for Two"),
+    ],
+    "menus": [
+        dict(kind="cover", name="01-cover", pill="Excel & Google Sheets template",
+             title="Weekly Meal Planner & Grocery List",
+             sub="Plan your meals: your grocery list builds itself.",
+             bullets=["List sorted by aisle", "Quantities for any number of people", "16 recipes included",
+                      "Step-by-step guide included"],
+             chips=["Excel", "Google Sheets", "US & metric versions", "Instant download"],
+             windows=[("semaine", 500, 70, 640, 400), ("liste", 760, 330, 380, 500)]),
+        dict(kind="split", name="02-grocery-list", title="Your grocery list builds itself",
+             sub="Sorted by aisle, with the right quantities.", shot="liste",
+             bullets=["Nothing to copy out", "Your regular buys added", "Check items off as you shop"]),
+        dict(kind="wide", name="03-meal-plan", title="Plan lunch and dinner in 2 minutes",
+             sub="Pick your dishes from your own recipe list.", shot="semaine",
+             callouts=[("Counts update by themselves", 640, 170), ("Pick from a list", 850, 560)]),
+        dict(kind="split", name="04-recipes", title="16 recipes ready to go",
+             sub="Lasagna, quiche, curry, soup… and you add your own.", shot="recettes",
+             bullets=["One row per ingredient", "US measures: lb, oz, cups", "Metric version included"]),
+        dict(kind="howto", name="05-how-it-works", product="Weekly Meal Planner & Grocery List",
+             extras=["Step-by-step guide on the first tab", "Filled-in example included",
+                     "US & metric versions included", "Digital item: nothing is shipped"]),
+    ],
+    "mariage": [
+        dict(kind="cover", name="01-cover", pill="Excel & Google Sheets template",
+             title="Wedding Planner Spreadsheet",
+             sub="Budget, guests, seating plan and checklist: your whole wedding in one file.",
+             bullets=["Dashboard with countdown", "Budget by vendor", "Guest replies and meals",
+                      "40-task checklist included"],
+             windows=[("tdb", 500, 70, 640, 430), ("invites", 620, 480, 520, 330)]),
+        dict(kind="wide", name="02-dashboard", title="Your wedding at a glance",
+             sub="Countdown, budget, guest replies and next tasks.", shot="tdb",
+             callouts=[("Everything updates by itself", 700, 790)]),
+        dict(kind="wide", name="03-budget", title="Stay on top of your budget",
+             sub="Planned, final cost, paid so far: what's left to pay is worked out for every vendor.",
+             shot="budget", callouts=[("Still to pay, calculated for you", 640, 790)]),
+        dict(kind="wide", name="04-guests", title="Guests: replies, meals and tables",
+             sub="One row per household, and the counts update by themselves.", shot="invites",
+             callouts=[("Replies and meals from a list", 640, 790)]),
+        dict(kind="wide", name="05-checklist", title="A 40-task wedding checklist",
+             sub="From 12 months before to after the big day, with every date worked out for you.", shot="retro",
+             callouts=[("Check off what's done", 120, 790), ("Overdue tasks in red", 760, 790)]),
+        dict(kind="howto", name="06-how-it-works", product="Wedding Planner"),
     ],
 }
 PHOTOS = T(PHOTOS, PHOTOS_EN)
@@ -308,8 +388,8 @@ def bullets(items):
     return '<ul class="checks">' + "".join(f"<li>{html.escape(b)}</li>" for b in items) + "</ul>"
 
 
-def chips():
-    return '<div class="chips">' + "".join(f"<span>{c}</span>" for c in CHIPS) + "</div>"
+def chips(items=None):
+    return '<div class="chips">' + "".join(f"<span>{c}</span>" for c in (items or CHIPS)) + "</div>"
 
 
 def page(body):
@@ -323,7 +403,7 @@ def cover(p, shots, product):
     left = (f'<div class="left"><div><span class="pill">{p["pill"]}</span></div>'
             f'<h1 style="font-size:52px;margin:22px 0 16px">{html.escape(p["title"])}</h1>'
             f'<p class="sub" style="font-size:21px;margin-bottom:18px">{html.escape(p["sub"])}</p>'
-            f'{bullets(p["bullets"])}<div style="margin-top:24px">{chips()}</div></div>')
+            f'{bullets(p["bullets"])}<div style="margin-top:24px">{chips(p.get("chips"))}</div></div>')
     return page(left + wins)
 
 
@@ -366,6 +446,7 @@ def howto(p, *_):
                 "Rien n'est envoyé par la poste"],
                ["Step-by-step guide on the first tab", "Filled-in example included", "$ and £ versions included",
                 "Digital item: nothing is shipped"])
+    extras = p.get("extras", extras)
     body = (f'<div style="position:absolute;left:70px;right:70px;top:70px;text-align:center">'
             f'<span class="pill">{html.escape(p["product"])}</span>'
             f'<h1 style="font-size:58px;margin:24px 0 0">{T("Comment ça marche ?", "How does it work?")}</h1></div>'

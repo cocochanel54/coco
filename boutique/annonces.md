@@ -171,3 +171,36 @@ BONUS : une version déjà remplie d'exemples, pour voir tout de suite comment l
 
 Article numérique : aucun objet ne vous sera envoyé.
 Modèles conçus avec l'aide d'outils d'IA, puis testés et vérifiés avec soin.
+
+---
+
+## 6. Organisation de mariage
+
+**Fichiers à joindre :** `mariage/Organisation_mariage.xlsx` + `mariage/Organisation_mariage_exemple.xlsx` · **Photos :** `photos/mariage/` · **Prix conseillé :** 7,90 €
+
+**Titre**
+Organisation de mariage Excel en français | Budget mariage, liste des invités, plan de table, rétroplanning | Google Sheets
+
+**Mots-clés (13)**
+organisation mariage · budget mariage · planning mariage · liste invités · plan de table · rétroplanning · mariage excel · wedding planner · préparatifs mariage · checklist mariage · future mariée · tableau mariage · cadeau fiançailles
+
+**Description**
+Organisez votre mariage sans stress, dans un seul fichier.
+
+CE QUE VOUS OBTENEZ
+• Un tableau de bord : compte à rebours, budget utilisé, réponses des invités et prochaines tâches à faire
+• Le budget par poste et par prestataire : prévu, coût final, déjà payé, reste à payer
+• La liste des invités : faire-part, réponses, menus (viande, poisson, végétarien, enfant), tables
+• Le plan de table : places libres et tables trop pleines repérées tout de suite
+• Un rétroplanning de 40 tâches, de 12 mois avant jusqu'après le mariage, avec les dates calculées à partir du jour J et les retards en rouge
+• Un mode d'emploi clair en première page
+
+BONUS : une version déjà remplie d'exemples, pour voir tout de suite comment l'utiliser.
+
+COMPATIBLE
+Excel, LibreOffice et Google Sheets : partagez le fichier pour l'organiser à deux.
+
+Un joli cadeau de fiançailles, aussi !
+
+Article numérique : aucun objet ne vous sera envoyé.
+Modèle conçu avec l'aide d'outils d'IA, puis testé et vérifié avec soin.

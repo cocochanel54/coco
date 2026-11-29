@@ -65,10 +65,10 @@ def depenses_exemple():
                          courses, round(rnd.uniform(55, 140), 2), rnd.choice([a, b]), None))
         rows.append((dt.date(YEAR, m, rnd.randint(1, 28)), "Restaurant", resto,
                      round(rnd.uniform(35, 70), 2), rnd.choice([a, b]), None))
-        rows.append((dt.date(YEAR, m, rnd.randint(1, 28)), T("Cinéma", "Movies"), sorties, 23,
+        rows.append((dt.date(YEAR, m, rnd.randint(1, 28)), T("Cinéma", US_UK("Movies", "Cinema")), sorties, 23,
                      rnd.choice([a, b]), None))
-    rows.append((dt.date(YEAR, 1, 20), T("Cadeau pour la mère de Sam", "Gift for Sam's mom"), cat(10), 60, a, 0))
-    rows.append((dt.date(YEAR, 2, 14), T("Week-end à la mer", "Weekend at the beach"), vacances, 420, b, None))
+    rows.append((dt.date(YEAR, 1, 20), T("Cadeau pour la mère de Sam", US_UK("Gift for Sam's mom", "Gift for Sam's mum")), cat(10), 60, a, 0))
+    rows.append((dt.date(YEAR, 2, 14), T("Week-end à la mer", US_UK("Weekend at the beach", "Weekend at the seaside")), vacances, 420, b, None))
     rows.append((dt.date(YEAR, 2, 28), T("Virement à Camille", f"Transfer to {NAME_A}"), REMB, 200, b, None))
     rows.append((dt.date(YEAR, 3, 12), T("Aspirateur", "Vacuum cleaner"), maison, 149, a, None))
     rows.sort(key=lambda r: r[0])

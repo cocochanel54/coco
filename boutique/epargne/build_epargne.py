@@ -34,11 +34,11 @@ L_CROISSANT = T("Croissant", "Increasing")
 L_DECROISSANT = T("Décroissant", "Decreasing")
 
 G_URGENCE = T("Fonds d'urgence", "Emergency fund")
-G_VACANCES = T("Vacances d'été", "Summer vacation")
+G_VACANCES = T("Vacances d'été", US_UK("Summer vacation", "Summer holiday"))
 G_TEL = T("Nouveau téléphone", "New phone")
 G_NOEL = T("Cadeaux de Noël", "Christmas gifts")
 G_VOITURE = T("Nouvelle voiture", "New car")
-G_EXEMPLE = T("Exemple : vacances d'été", "Example: summer vacation")
+G_EXEMPLE = T("Exemple : vacances d'été", US_UK("Example: summer vacation", "Example: summer holiday"))
 
 OBJECTIFS_EXEMPLE = [(G_URGENCE, 3000, dt.date(2027, 12, 31)),
                      (G_VACANCES, 1200, dt.date(2027, 6, 30)),
@@ -230,8 +230,9 @@ GUIDE_STEPS = T([
     ("Défi 52 semaines", f"Choisissez la date de départ et la mise de la première semaine, puis cochez {CHECK} "
                          "chaque semaine réussie. Avec 1 € au départ, vous aurez 1 378 € au bout d'un an."),
 ], [
-    ("Goals", "List your projects (vacation, car, emergency fund…), the target amount and the date. "
-              "The file works out how much to put aside each month to get there."),
+    ("Goals", US_UK("List your projects (vacation, car, emergency fund…)",
+                    "List your projects (holiday, car, emergency fund…)")
+     + ", the target amount and the date. The file works out how much to put aside each month to get there."),
     ("Deposits", "Every time you put money aside, log the date, the goal and the amount. "
                  "Your progress updates by itself."),
     ("52-Week Challenge", f"Pick a start date and the week 1 amount, then tick {CHECK} every week you succeed. "

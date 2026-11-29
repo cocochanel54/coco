@@ -120,3 +120,77 @@ Excel, LibreOffice and Google Sheets: share the file so you can both log expense
 
 Digital item: nothing will be shipped.
 Template designed with the help of AI tools, then carefully tested and checked.
+
+---
+
+## 4. Weekly Meal Planner & Grocery List
+
+**Files:** `en/menus/Meal_Planner_Grocery_List_US.xlsx`, `Meal_Planner_Grocery_List_Metric.xlsx`, and both `_example` files
+· **Photos:** `photos/en/menus/` · **Suggested price:** €4.90
+
+**Title**
+Weekly Meal Planner & Automatic Grocery List Spreadsheet | Excel & Google Sheets | 16 Recipes | US & Metric Measures
+
+**Tags (13)**
+meal planner · grocery list · meal plan template · weekly meal plan · menu planner · meal prep planner · shopping list · recipe organizer · google sheets · excel template · family meal plan · dinner planner · kitchen planner
+
+**Description**
+No more “what's for dinner?” and no more forgotten items at the store.
+
+Pick your meals for the week from a list: your grocery list builds ITSELF, sorted by aisle, with the right quantities.
+
+WHAT YOU GET
+• A lunch and dinner plan for the whole week
+• An automatic grocery list, sorted by aisle, to check off at the store
+• Quantities adjusted to the number of people at the table
+• 16 everyday recipes ready to go (lasagna, quiche, curry, soup…), and you add your own
+• Your regular buys (bread, yogurt, coffee…) added automatically every week
+• A clear step-by-step guide on the first tab
+
+BONUS: a filled-in example version, so you can see right away how it works.
+
+TWO VERSIONS INCLUDED
+US measures (lb, oz, cups) and metric (g, ml).
+
+WORKS WITH
+Excel (Windows, Mac, mobile), LibreOffice and Google Sheets. Tip: open the list on your phone while you shop!
+
+Digital item: nothing will be shipped.
+Template designed with the help of AI tools, then carefully tested and checked.
+
+---
+
+## 5. Wedding Planner
+
+**Files:** `en/mariage/Wedding_Planner_USD.xlsx`, `Wedding_Planner_GBP.xlsx`, and both `_example` files
+· **Photos:** `photos/en/mariage/` · **Suggested price:** €7.90
+
+**Title**
+Wedding Planner Spreadsheet | Wedding Budget, Guest List, Seating Chart & Checklist | Excel & Google Sheets Template
+
+**Tags (13)**
+wedding planner · wedding budget · guest list · wedding checklist · seating chart · wedding planning · wedding spreadsheet · bride to be · engagement gift · wedding organizer · rsvp tracker · google sheets · excel template
+
+**Description**
+Plan your wedding stress-free, all in one file.
+
+WHAT YOU GET
+• A dashboard: countdown, budget used, guest replies and your next tasks
+• Budget by item and vendor: planned, final cost, paid so far, still to pay
+• Guest list: invitations, RSVPs, meal choices (meat, fish, vegetarian, kids) and tables
+• Seating plan: free seats and over-full tables spotted instantly
+• A 40-task checklist, from 12 months before to after the wedding, with dates worked out from your big day and overdue tasks in red
+• A clear step-by-step guide on the first tab
+
+BONUS: a filled-in example version, so you can see right away how it works.
+
+TWO CURRENCIES INCLUDED
+US dollar ($) and British pound (£) versions.
+
+WORKS WITH
+Excel, LibreOffice and Google Sheets: share the file and plan together.
+
+Makes a lovely engagement gift, too!
+
+Digital item: nothing will be shipped.
+Template designed with the help of AI tools, then carefully tested and checked.
