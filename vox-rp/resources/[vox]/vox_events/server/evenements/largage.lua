@@ -117,11 +117,12 @@ RegisterNetEvent('vox_events:largage:ouvrir', function(id)
     instance.ouvert = true
     -- Un policier qui récupère la caisse la saisit (pas de butin, une prime)
     if Bridge.estEnService(src, 'police') then
-        Bridge.donnerArgent(src, 1000, 'vox_events:largage')
-        Bridge.notifier(src, { title = 'Largage', description = 'Cargaison saisie. Prime : 1 000 $', type = 'success', icon = 'shield-halved' })
+        Bridge.donnerArgent(src, cfg.PrimeSaisie, 'vox_events:largage')
+        Bridge.notifier(src, { title = 'Largage', description = ('Cargaison saisie. Prime : %s'):format(Outils.argent(cfg.PrimeSaisie)), type = 'success', icon = 'shield-halved' })
         Bridge.notifier(-1, { title = 'Largage', description = 'La police a saisi la cargaison.', type = 'inform', icon = 'parachute-box' })
     else
         local gain = donnerRecompense(src)
+        Bridge.reputation(src, 'largage')
         Bridge.notifier(src, { title = 'Largage', description = ('Dans la caisse : %s'):format(gain), type = 'success', icon = 'box-open', duration = 10000 })
         Bridge.notifier(-1, { title = 'Largage', description = 'Quelqu\'un a récupéré la caisse.', type = 'inform', icon = 'parachute-box' })
     end

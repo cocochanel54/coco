@@ -28,6 +28,25 @@ local function estPolice(src)
     return false
 end
 
+local function aLeRoleEms(src)
+    local joueur = joueurQbox(src)
+    local job = joueur and joueur.PlayerData and joueur.PlayerData.job
+    if not job or not job.onduty or not Config.Ems then
+        return false
+    end
+    for _, t in ipairs(Config.Ems.types) do
+        if job.type == t then
+            return true
+        end
+    end
+    for _, n in ipairs(Config.Ems.noms) do
+        if job.name == n then
+            return true
+        end
+    end
+    return false
+end
+
 local function policiers()
     local liste = {}
     for _, idTexte in ipairs(GetPlayers()) do
@@ -99,6 +118,22 @@ local function alerter(acte, donnees)
     }
     for _, id in ipairs(policiers()) do
         TriggerClientEvent('vox_temoins:alerte', id, alerte)
+    end
+    -- Les ambulanciers en service sont prévenus des incidents où il peut y avoir des blessés
+    if Config.Ems and Config.Ems.Actes[acte] then
+        local alerteEms = {
+            id = alerte.id .. 'ems',
+            titre = 'Possibles blessés : ' .. regle.Titre:lower(),
+            texte = alerte.texte .. ' Tenez-vous prêts, attendez le feu vert de la police.',
+            position = alerte.position,
+            rayon = alerte.rayon,
+        }
+        for _, idTexte in ipairs(GetPlayers()) do
+            local id = tonumber(idTexte)
+            if aLeRoleEms(id) then
+                TriggerClientEvent('vox_temoins:alerte', id, alerteEms)
+            end
+        end
     end
     return true
 end

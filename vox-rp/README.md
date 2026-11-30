@@ -181,6 +181,26 @@ arme, argent sale), pas plus. **Le staff est prévenu automatiquement** pour sur
 - Quand quelqu'un d'extérieur **rôde dans le QG**, tous les membres sont prévenus. Si c'est **la police**, l'alerte est différente.
 - Les positions du fichier `vox_qg/config.lua` sont des exemples : place tes QG avec `/qg_pos`.
 
+### `vox_economie` : économie progressive
+
+Tous les chiffres et l'équilibre du serveur : **[ECONOMIE.md](ECONOMIE.md)**.
+
+- **Blanchiment tenu par un groupe** (le cartel par défaut) : seuls ses membres font tourner la machine, dans leur
+  blanchisserie cachée (une entrée dans `vox_labos`, réservée au groupe). 20 % de frais, 100 000 $ maximum par 24 h
+  pour tout le groupe, l'argent propre arrive en 6 versements sur le compte. Les autres criminels passent par le
+  cartel et négocient son prix en RP.
+- **Réputation criminelle** sur 6 niveaux : on commence par le deal et les supérettes ; le labo, les armes, la
+  bijouterie, les banques et le commissariat se débloquent avec l'expérience. `/reputation` pour voir où on en est.
+  L'indic et le fournisseur refusent ceux qui ne sont pas assez connus.
+
+### `vox_ems` : les ambulanciers ne s'ennuient pas
+
+- **Appels automatiques** quand des ambulanciers sont en service : malaise cardiaque (massage), chute (attelle),
+  overdose (antidote), agression (compression). Chaque soin est un mini-jeu ; deux erreurs et le patient meurt.
+- Patient stabilisé : prime, puis **transport à l'hôpital** pour un bonus (itinéraire sur la carte).
+- Les ambulanciers reçoivent aussi les alertes de **fusillades, braquages et explosions** (possibles blessés).
+- Le staff peut créer un appel avec `/appel_ems`.
+
 ### `vox_justice` : garde à vue, prison, casier
 
 | Commande | Qui | Effet |
@@ -275,7 +295,10 @@ En jeu, dans le chat (touche **T**) :
 12. `/event incendie` : un cercle rouge apparaît. En policier, approche-toi d'un foyer et appuie sur **E**.
 13. **Armes** : dans un gang, utilise le téléphone jetable → fournisseur. Pour tester vite, baisse `DelaiLivraison`
     dans `vox_armes/config.lua`.
-14. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
+14. **Ambulancier** : prends ton service en ambulancier, puis `/appel_ems` (admin) : un appel arrive, va soigner le patient.
+15. **Blanchiment** : dans le gang `cartel`, entre dans la blanchisserie (exemple d'entrée près du Rob's Liquor
+    d'El Rancho), **E** à la machine avec de l'argent sale.
+16. `/event accident` : un point rouge apparaît. Pour tester les métiers, donne-toi un métier avec la commande
    admin de Qbox (par exemple `/setjob [ton id] ambulance 0`), passe en service, et soigne les blessés.
 
 **Si quelque chose ne marche pas**, envoie-moi :

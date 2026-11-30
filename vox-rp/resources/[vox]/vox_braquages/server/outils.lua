@@ -172,6 +172,29 @@ function Outils.enregistrer(nom, periode)
     SetResourceKvp('historique_' .. nom, json.encode(recents))
 end
 
+-- Réputation criminelle (vox_economie), si la ressource est lancée
+function Outils.reputation(src, cle, multiplicateur)
+    if GetResourceState('vox_economie') == 'started' then
+        pcall(function()
+            exports.vox_economie:AjouterReputation(src, cle, multiplicateur)
+        end)
+    end
+end
+
+-- Renvoie ok, niveauRequis
+function Outils.niveauOk(src, activite)
+    if GetResourceState('vox_economie') ~= 'started' then
+        return true
+    end
+    local ok, suffisant, requis = pcall(function()
+        return exports.vox_economie:NiveauSuffisant(src, activite)
+    end)
+    if not ok then
+        return true
+    end
+    return suffisant, requis
+end
+
 -- Tirage pondéré dans une liste d'éléments qui ont un champ « poids »
 function Outils.tirage(liste)
     local total = 0

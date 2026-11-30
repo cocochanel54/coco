@@ -151,17 +151,17 @@ Config.Indic = {
     Telephone = 'telephone_jetable',
     Paiement = 'black_money',
     Articles = {
-        { Objet = 'infos_bijouterie', Label = 'Repérage de la bijouterie', Prix = 8000, Icone = 'gem' },
-        { Objet = 'infos_banque', Label = 'Repérage d\'une banque Fleeca', Prix = 20000, Icone = 'building-columns' },
+        { Objet = 'infos_bijouterie', Activite = 'bijouterie', Label = 'Repérage de la bijouterie', Prix = 8000, Icone = 'gem' },
+        { Objet = 'infos_banque', Activite = 'banque', Label = 'Repérage d\'une banque Fleeca', Prix = 20000, Icone = 'building-columns' },
         { Objet = 'thermite', Label = 'Thermite', Prix = 6000, Icone = 'fire' },
         { Objet = 'perceuse', Label = 'Perceuse industrielle', Prix = 10000, Icone = 'screwdriver-wrench' },
         -- Labos cachés (vox_labos)
-        { Objet = 'cle_labo', Label = 'Adresse et clé du labo de synthèse', Prix = 15000, Icone = 'flask' },
+        { Objet = 'cle_labo', Activite = 'labo', Label = 'Adresse et clé du labo de synthèse', Prix = 15000, Icone = 'flask' },
         { Objet = 'cle_ferme', Label = 'Adresse et clé de la ferme cachée', Prix = 10000, Icone = 'cannabis' },
         { Objet = 'base_chimique', Label = 'Base chimique', Prix = 800, Icone = 'vial' },
         { Objet = 'reactif', Label = 'Réactif', Prix = 1200, Icone = 'vials' },
         -- Trafic d'armes (vox_armes) et descente au commissariat
-        { Objet = 'cle_atelier', Label = 'Adresse et clé de l\'atelier d\'armes', Prix = 20000, Icone = 'screwdriver-wrench' },
-        { Objet = 'plan_commissariat', Label = 'Plan du commissariat et horaires des patrouilles', Prix = 30000, Icone = 'map' },
+        { Objet = 'cle_atelier', Activite = 'armes', Label = 'Adresse et clé de l\'atelier d\'armes', Prix = 20000, Icone = 'screwdriver-wrench' },
+        { Objet = 'plan_commissariat', Activite = 'commissariat', Label = 'Plan du commissariat et horaires des patrouilles', Prix = 30000, Icone = 'map' },
     },
 }

@@ -30,7 +30,7 @@ Config.DistanceEntrePlantes = 1.2
 Config.DistanceAffichage = 120.0
 
 -- La police en service gagne une prime quand elle détruit un plant
-Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' }, Prime = 150 }
+Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' }, Prime = 100 }
 
 -- true = n'importe qui peut arracher un plant (sabotage entre gangs)
 Config.DestructionLibre = true

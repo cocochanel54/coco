@@ -152,6 +152,11 @@ lib.callback.register('vox_deal:proposer', function(src, netId, infos)
         dejaServis[netId] = maintenant + Config.MemeClient
     end
     ventesParZone[zone] = (ventesParZone[zone] or 0) + quantite
+    if GetResourceState('vox_economie') == 'started' then
+        pcall(function()
+            exports.vox_economie:AjouterReputation(src, 'vente', quantite)
+        end)
+    end
     -- Les ventes donnent de l'influence au gang du vendeur dans ce quartier
     if GetResourceState('vox_territoires') == 'started' then
         TriggerEvent('vox_territoires:vente', src, zone, quantite)

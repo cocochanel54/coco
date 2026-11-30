@@ -87,16 +87,16 @@ Tout ce dont on a parlé, rangé par thème. ✅ = fait, 🔜 = prochaine étape
 
 ## Ambulanciers : que personne ne s'ennuie
 
-- 🔜 Appels automatiques quand les ambulanciers sont en service : malaises, chutes, overdoses, noyades, blessés par balle
+- ✅ Appels automatiques quand les ambulanciers sont en service : malaises, chutes, overdoses, noyades, blessés par balle
   après une fusillade, avec mini-jeux de soins et transport à l'hôpital.
-- Les ambulanciers prévenus aussi des fusillades et des explosions.
+- ✅ Les ambulanciers prévenus aussi des fusillades, braquages et explosions.
 
 ## Économie réaliste et progressive
 
-- 🔜 Pas de millionnaires du jour au lendemain : blanchiment de l'argent sale avec commission et plafond par jour.
-- 🔜 Réputation criminelle : on commence petit (deal, supérette), et les gros coups (bijouterie, banque, armes)
+- ✅ Pas de millionnaires du jour au lendemain : blanchiment tenu par un groupe (cartel), frais, plafond par jour, versements progressifs.
+- ✅ Réputation criminelle : on commence petit (deal, supérette), et les gros coups (bijouterie, banque, armes)
   se débloquent avec l'expérience.
-- Tableau de tous les gains du serveur pour tout équilibrer au même endroit.
+- ✅ Tableau de tous les gains du serveur : [ECONOMIE.md](ECONOMIE.md).
 
 ## Lancement
 

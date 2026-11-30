@@ -33,6 +33,11 @@ local function terminer(nomType, lieu, raison)
     local place = Config.GrosBraquages[nomType].Lieux[lieu]
     if raison == 'temps' then
         prevenirEquipe(place, 'Trop tard : les renforts bouclent le quartier, le braquage est fini.', 'error')
+    elseif raison == 'fini' then
+        -- Chaque braqueur présent gagne en réputation
+        for _, id in ipairs(Outils.joueursAutour(place.Centre, place.Rayon + 15.0)) do
+            Outils.reputation(id, nomType)
+        end
     end
     diffuser(nomType, lieu, nil)
     print(('[vox_braquages] Fin du braquage de %s (%s)'):format(place.Nom, raison))
@@ -71,6 +76,10 @@ RegisterNetEvent('vox_braquages:gros:lancer', function(nomType, lieu, descriptio
         if k:sub(1, #nomType + 1) == nomType .. ':' then
             return Outils.notifier(src, 'Un braquage de ce genre est déjà en cours en ville.', 'error')
         end
+    end
+    local niveauSuffisant, niveauRequis = Outils.niveauOk(src, nomType)
+    if not niveauSuffisant then
+        return Outils.notifier(src, ('Tu n\'as pas encore la réputation pour ça (niveau %d requis, /reputation).'):format(niveauRequis or 0), 'error')
     end
     if Outils.nombrePoliciers() < regle.MinPolice then
         return Outils.notifier(src, ('Il faut au moins %d policiers en service pour braquer %s.'):format(regle.MinPolice, regle.Label), 'error')

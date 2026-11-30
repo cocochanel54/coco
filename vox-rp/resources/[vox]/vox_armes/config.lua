@@ -18,7 +18,7 @@ Config.DelaiLivraison = { 3, 6 }  -- minutes avant que la caisse soit déposée
 Config.DureeLivraison = 15        -- minutes pour aller la chercher
 Config.RechargeCommande = 30      -- minutes entre deux commandes d'un même joueur
 Config.ChanceTuyauPolice = 25     -- % de chance qu'un indic prévienne la police (zone approximative)
-Config.PrimeSaisie = 1500         -- prime du policier qui saisit une livraison
+Config.PrimeSaisie = 750          -- prime du policier qui saisit une livraison
 Config.DureeRecuperation = 8      -- secondes pour récupérer la caisse
 
 -- Points de dépôt (la caisse est posée au sol automatiquement près de ces endroits)

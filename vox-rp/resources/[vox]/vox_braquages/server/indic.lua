@@ -15,6 +15,12 @@ RegisterNetEvent('vox_braquages:acheter', function(index)
     if Outils.compter(src, indic.Telephone) < 1 then
         return
     end
+    if article.Activite then
+        local suffisant, requis = Outils.niveauOk(src, article.Activite)
+        if not suffisant then
+            return Outils.notifier(src, ('« T\'es pas encore assez connu pour ça. » (niveau %d requis, /reputation)'):format(requis or 0), 'error')
+        end
+    end
     if Outils.compter(src, indic.Paiement) < article.Prix then
         return Outils.notifier(src, ('L\'indic veut %d $ d\'argent sale pour ça. Reviens quand tu les auras.'):format(article.Prix), 'error')
     end

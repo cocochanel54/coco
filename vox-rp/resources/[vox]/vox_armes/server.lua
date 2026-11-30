@@ -111,6 +111,28 @@ local function destinataires(livraison)
     return liste
 end
 
+-- Réputation criminelle (vox_economie), si la ressource est lancée
+local function reputation(src, cle, multiplicateur)
+    if GetResourceState('vox_economie') == 'started' then
+        pcall(function()
+            exports.vox_economie:AjouterReputation(src, cle, multiplicateur)
+        end)
+    end
+end
+
+local function niveauOk(src, activite)
+    if GetResourceState('vox_economie') ~= 'started' then
+        return true
+    end
+    local ok, suffisant, requis = pcall(function()
+        return exports.vox_economie:NiveauSuffisant(src, activite)
+    end)
+    if not ok then
+        return true
+    end
+    return suffisant, requis
+end
+
 local function terminer(id)
     livraisons[id] = nil
     TriggerClientEvent('vox_armes:fin', -1, id)
@@ -123,6 +145,10 @@ end
 lib.callback.register('vox_armes:catalogue', function(src)
     if Config.GangObligatoire and not gangDe(src) then
         return false, '« Je ne travaille qu\'avec les groupes sérieux. Reviens quand t\'auras une équipe. »'
+    end
+    local suffisant, requis = niveauOk(src, 'armes')
+    if not suffisant then
+        return false, ('« Je te connais pas. Fais-toi un nom d\'abord. » (niveau %d requis, /reputation)'):format(requis or 0)
     end
     local reste = math.max(0, (recharges[src] or 0) - os.time())
     return true, { commandes = Config.Commandes, attente = reste }
@@ -174,6 +200,9 @@ RegisterNetEvent('vox_armes:commander', function(index)
     local gang = gangDe(src)
     if Config.GangObligatoire and not gang then
         return notifier(src, '« Je ne travaille qu\'avec les groupes sérieux. »', 'error')
+    end
+    if not niveauOk(src, 'armes') then
+        return notifier(src, '« Fais-toi un nom d\'abord. »', 'error')
     end
     local maintenant = os.time()
     if (recharges[src] or 0) > maintenant then
@@ -237,6 +266,7 @@ RegisterNetEvent('vox_armes:recuperer', function(id)
         return notifier(src, 'Tu n\'as pas la place de tout porter.', 'error')
     end
     notifier(src, ('Récupéré : %d x %s.'):format(commande.Quantite, Config.NomsPieces[commande.Objet] or commande.Objet), 'success')
+    reputation(src, 'livraison')
     if src ~= livraison.src and gangDe(src) ~= livraison.gang then
         notifier(livraison.src, 'Quelqu\'un a récupéré ta livraison avant vous !', 'error')
     end
@@ -276,6 +306,10 @@ lib.callback.register('vox_armes:debutAssemblage', function(src, indexAtelier, i
     local recette = type(indexRecette) == 'number' and Config.Recettes[indexRecette]
     if not atelier or not recette then
         return false, erreur or 'Impossible ici.'
+    end
+    local suffisant, requis = niveauOk(src, 'armes')
+    if not suffisant then
+        return false, ('Tu ne sais pas encore assembler ça (niveau %d requis, /reputation).'):format(requis or 0)
     end
     if assemblages[src] then
         return false, 'Tu es déjà en train d\'assembler.'
@@ -317,6 +351,7 @@ RegisterNetEvent('vox_armes:finAssemblage', function(reussi)
         return notifier(src, 'Tu n\'as pas la place de porter ça : l\'arme reste en pièces détachées sur l\'établi.', 'error')
     end
     notifier(src, ('Assemblé : %s.'):format(recette.Label), 'success')
+    reputation(src, 'assemblage')
 end)
 
 AddEventHandler('playerDropped', function()

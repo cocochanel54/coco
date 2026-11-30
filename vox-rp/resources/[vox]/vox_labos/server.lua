@@ -68,6 +68,28 @@ local function donner(src, objet, quantite)
     return ok and reussi and true or false
 end
 
+-- Réputation criminelle (vox_economie), si la ressource est lancée
+local function reputation(src, cle, multiplicateur)
+    if GetResourceState('vox_economie') == 'started' then
+        pcall(function()
+            exports.vox_economie:AjouterReputation(src, cle, multiplicateur)
+        end)
+    end
+end
+
+local function niveauOk(src, activite)
+    if GetResourceState('vox_economie') ~= 'started' then
+        return true
+    end
+    local ok, suffisant, requis = pcall(function()
+        return exports.vox_economie:NiveauSuffisant(src, activite)
+    end)
+    if not ok then
+        return true
+    end
+    return suffisant, requis
+end
+
 local function alerterPolice(labo, titre, description)
     if GetResourceState('vox_temoins') ~= 'started' then
         return
@@ -111,6 +133,14 @@ lib.callback.register('vox_labos:entrer', function(src, index)
         end
         return true, 'Perquisition : tu entres dans ' .. labo.Nom .. '.'
     end
+    if labo.Groupe then
+        local joueur = joueurQbox(src)
+        local data = joueur and joueur.PlayerData or {}
+        if not ((data.gang and data.gang.name == labo.Groupe) or (data.job and data.job.name == labo.Groupe)) then
+            return false, 'La porte ne s\'ouvre que pour ceux qui ont leur place ici.'
+        end
+        return true
+    end
     if compter(src, labo.Cle) < 1 then
         return false, 'La porte est verrouillée. Il te faut la clé.'
     end
@@ -134,6 +164,10 @@ lib.callback.register('vox_labos:commencer', function(src, index)
     local labo = laboDeSynthese(src, index)
     if not labo then
         return false, 'Il faut être à la table de synthèse.'
+    end
+    local suffisant, requis = niveauOk(src, 'labo')
+    if not suffisant then
+        return false, ('Tu ne sais pas encore t\'y prendre (niveau %d requis, /reputation).'):format(requis or 0)
     end
     local maintenant = os.time()
     local cuisson = cuissons[index]
@@ -212,6 +246,7 @@ RegisterNetEvent('vox_labos:terminer', function(index)
         return notifier(src, 'Tu n\'as pas la place de tout emporter : la production est perdue.', 'error')
     end
     notifier(src, ('Cuisson terminée : %d x %s (qualité %d %%).'):format(quantite, Config.Synthese.Produit, qualite), 'success')
+    reputation(src, 'synthese')
 end)
 
 AddEventHandler('playerDropped', function()

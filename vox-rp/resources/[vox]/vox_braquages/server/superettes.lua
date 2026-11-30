@@ -18,6 +18,7 @@ local function terminer(index, reussi)
         local montant = math.random(regle.Butin[1], regle.Butin[2])
         Outils.payer(braquage.src, montant)
         Outils.notifier(braquage.src, ('Le commerçant t\'a donné la caisse : %d $ d\'argent sale. File !'):format(montant), 'success')
+        Outils.reputation(braquage.src, 'superette')
     end
     diffuser(index, reussi and 'termine' or 'echoue')
 end

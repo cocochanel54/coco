@@ -308,6 +308,7 @@ RegisterNetEvent('vox_events:convoi:sac', function(id)
     if not (cfg.ObjetArgent and Bridge.donnerObjet(src, cfg.ObjetArgent, montant)) then
         Bridge.donnerArgent(src, montant, 'vox_events:convoi')
     end
+    Bridge.reputation(src, 'convoi')
     Bridge.notifier(src, {
         title = 'Convoi de fonds',
         description = ('Sac récupéré : %s'):format(Outils.argent(montant)),

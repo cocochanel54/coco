@@ -9,6 +9,7 @@ Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' } }
 --               (place-toi et tape /labo_pos), dans une ruelle, un garage, un égout…
 --   Interieur : où on arrive dans le labo (et où est la sortie)
 --   Cle       : objet nécessaire pour entrer (la police en service entre toujours : perquisition)
+--   Groupe    : à la place de la clé, seuls les membres de ce gang / métier entrent
 --   Poste     : la table de synthèse (labos de type « synthese »)
 ---------------------------------------------------------------------------
 Config.Labos = {
@@ -33,6 +34,13 @@ Config.Labos = {
         Entree = vector4(1160.0, -330.0, 69.0, 0.0),    -- exemple à déplacer
         Interieur = vector4(1165.00, -3196.60, -39.01, 90.0),
         Cle = 'cle_atelier',
+    },
+    {
+        Nom = 'la blanchisserie',
+        Type = 'blanchiment',                           -- la machine est gérée par vox_economie
+        Entree = vector4(1137.0, -980.0, 46.4, 0.0),    -- exemple à déplacer (devant la société écran du groupe)
+        Interieur = vector4(1121.90, -3195.34, -40.40, 0.0),
+        Groupe = 'cartel',                              -- même groupe que dans vox_economie
     },
 }
 

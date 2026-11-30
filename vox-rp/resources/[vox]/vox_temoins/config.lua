@@ -33,6 +33,9 @@ Config.DureeAlerte = 180
 -- Deux alertes du même type à moins de cette distance et de ce délai n'en font qu'une
 Config.Regroupement = { Distance = 150.0, Secondes = 60 }
 
+-- Ambulanciers prévenus aussi pour ces actes (possibles blessés)
+Config.Ems = { types = { 'ems' }, noms = { 'ambulance' }, Actes = { tirs = true, braquage = true, labo = true } }
+
 -- Les policiers en service qui tirent ne déclenchent pas d'appel
 Config.Police = { types = { 'leo' }, noms = { 'police', 'sheriff' } }
 

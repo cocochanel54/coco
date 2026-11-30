@@ -91,6 +91,15 @@ function Bridge.retirerObjet(src, nom, quantite)
     return ok and retire and true or false
 end
 
+-- Réputation criminelle (vox_economie), si la ressource est lancée
+function Bridge.reputation(src, cle, multiplicateur)
+    if GetResourceState('vox_economie') == 'started' then
+        pcall(function()
+            exports.vox_economie:AjouterReputation(src, cle, multiplicateur)
+        end)
+    end
+end
+
 ---------------------------------------------------------------------------
 -- Messages
 ---------------------------------------------------------------------------

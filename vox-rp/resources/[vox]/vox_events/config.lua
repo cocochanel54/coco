@@ -61,7 +61,7 @@ Config.Evenements = {
         Modele = 'prop_cs_cardbox_01',
         -- Une récompense est tirée au sort (les objets doivent exister dans ox_inventory)
         Recompenses = {
-            { poids = 6, argent = { 1500, 4000 } },
+            { poids = 6, argent = { 500, 1500 } },
             { poids = 2, objet = 'lockpick', quantite = 3 },
             { poids = 2, objet = 'armour', quantite = 1 },
             -- Rares : pour préparer les gros braquages
@@ -82,10 +82,10 @@ Config.Evenements = {
         ModelesVictimes = { 'a_m_y_business_01', 'a_f_y_tourist_01', 'a_m_m_farmer_01', 'a_f_m_bevhills_01' },
         DureeSoin = 8,        -- secondes
         DureeDegagement = 10, -- secondes
-        Primes = { soin = 750, degagement = 600, police = 400 },
+        Primes = { soin = 300, degagement = 250, police = 150 },
         -- Sans ambulancier en service, les civils peuvent faire les premiers secours
         SoinsCivilsSansEms = true,
-        PrimeCivile = 300,
+        PrimeCivile = 100,
     },
 
     convoi = {
@@ -120,6 +120,7 @@ Config.Evenements = {
         RayonZone = 250.0,
         Ecart = 250.0,          -- la caisse tombe jusqu'à cette distance du lieu choisi
         DureeOuverture = 10,
+        PrimeSaisie = 500,      -- prime du policier qui saisit la caisse
         Modele = 'prop_box_wood02a_pu',
         -- Coins de campagne où l'avion largue sa cargaison
         Lieux = {
@@ -181,7 +182,7 @@ Config.Evenements = {
         Propagation = 90,       -- secondes entre deux nouveaux foyers si on ne fait rien
         RayonFeu = 35.0,
         DureeExtinction = 6,    -- secondes pour éteindre un foyer
-        Prime = 300,            -- par foyer éteint, pour le policier
+        Prime = 200,            -- par foyer éteint, pour le policier
         CivilsSansPolice = true, -- s'il n'y a plus de policier en service, les civils peuvent aider
         -- Zones boisées (le feu est posé au sol automatiquement, à vérifier en jeu)
         Lieux = {
